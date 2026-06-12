@@ -1,0 +1,2369 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="earth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>หุ่นโชว์เช่า — Rental Catalog Prototype v1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Nunito:wght@400;600;700;800&family=DM+Serif+Display:ital@0;1&family=Jost:wght@300;400;500;600&family=Bebas+Neue&family=DM+Sans:wght@400;500;600&family=Pacifico&family=Quicksand:wght@400;500;600&family=M+PLUS+Rounded+1c:wght@400;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* =============================================
+   DESIGN TOKENS — 6 THEMES
+   ============================================= */
+[data-theme="earth"]{
+  --bg:#F2EBE0;--bg2:#E8DDD0;--surface:#FBF7F2;--surface2:#EDE6DA;
+  --primary:#6B4226;--primary-lt:#96694A;--accent:#C4A882;
+  --text:#2E1A0E;--text2:#6B5040;--text3:#A08870;
+  --border:#D4C4B0;--border2:#E8DDD0;
+  --ok:#4A7A3A;--ok-bg:#E8F4E4;--ok-txt:#1E3A18;
+  --warn:#B07820;--warn-bg:#FDF4E0;--warn-txt:#4A3000;
+  --no:#9A3030;--no-bg:#FAE8E8;--no-txt:#3A0E0E;
+  --r:6px;--rl:10px;--rxl:14px;--rbtn:6px;
+  --shadow:0 2px 12px rgba(107,66,38,.09);
+  --shadow-lg:0 8px 32px rgba(107,66,38,.14);
+  --fd:'Playfair Display',Georgia,serif;
+  --fb:'Source Serif 4',Georgia,serif;
+  --fu:'Jost',sans-serif;
+  --cta:#6B4226;--cta-t:#FBF7F2;
+  --tag-bg:#E8DDD0;
+  --bh:scale(1.02) translateY(-1px);--ba:scale(0.98);
+}
+[data-theme="anime"]{
+  --bg:#FFF8E6;--bg2:#FFF0CC;--surface:#FFFDF5;--surface2:#FFF4D6;
+  --primary:#FF2D6B;--primary-lt:#FF6090;--accent:#00C4FF;
+  --text:#1A1A2E;--text2:#3A3A5A;--text3:#7A7A9A;
+  --border:#1A1A2E;--border2:rgba(26,26,46,.2);
+  --ok:#00C4FF;--ok-bg:#E0F8FF;--ok-txt:#003344;
+  --warn:#FFD600;--warn-bg:#FFFBE0;--warn-txt:#3A2800;
+  --no:#FF2D6B;--no-bg:#FFE0EC;--no-txt:#440018;
+  --r:0px;--rl:0px;--rxl:0px;--rbtn:0px;
+  --shadow:4px 4px 0px #1A1A2E;
+  --shadow-lg:6px 6px 0px #1A1A2E;
+  --fd:'Dela Gothic One',sans-serif;
+  --fb:'M PLUS Rounded 1c',sans-serif;
+  --fu:'M PLUS Rounded 1c',sans-serif;
+  --cta:#FF2D6B;--cta-t:#fff;
+  --tag-bg:#FFF0CC;
+  --bh:scale(1.06) rotate(-1.5deg);--ba:scale(0.92) rotate(1deg);
+}
+[data-theme="soft"]{
+  --bg:#FEF6F9;--bg2:#FDEEF5;--surface:#FFFBFD;--surface2:#FDEEF5;
+  --primary:#D9649A;--primary-lt:#E890BA;--accent:#9AC8D8;
+  --text:#3C2030;--text2:#7A5068;--text3:#B090A8;
+  --border:#EECADC;--border2:#F4DCEA;
+  --ok:#60B898;--ok-bg:#E4F6F0;--ok-txt:#103828;
+  --warn:#D09040;--warn-bg:#FDF4E4;--warn-txt:#3C2000;
+  --no:#D05060;--no-bg:#FAE8EC;--no-txt:#3C0010;
+  --r:18px;--rl:24px;--rxl:32px;--rbtn:50px;
+  --shadow:0 4px 20px rgba(217,100,154,.1);
+  --shadow-lg:0 12px 40px rgba(217,100,154,.16);
+  --fd:'Nunito',sans-serif;--fb:'Nunito',sans-serif;--fu:'Nunito',sans-serif;
+  --cta:#D9649A;--cta-t:#fff;
+  --tag-bg:#FDEEF5;
+  --bh:scale(1.04) translateY(-2px);--ba:scale(0.92);
+}
+[data-theme="natural"]{
+  --bg:#F4F8F0;--bg2:#EBF2E4;--surface:#FAFCF8;--surface2:#EBF2E4;
+  --primary:#3A6B35;--primary-lt:#5A8B55;--accent:#8ABF7A;
+  --text:#1A2E18;--text2:#456840;--text3:#80A87A;
+  --border:#C0D8B0;--border2:#D8EAD0;
+  --ok:#3A6B35;--ok-bg:#E4F0E0;--ok-txt:#1A3018;
+  --warn:#C87A10;--warn-bg:#FDF4E4;--warn-txt:#3C2000;
+  --no:#A03030;--no-bg:#FAE8E8;--no-txt:#3C0808;
+  --r:8px;--rl:12px;--rxl:16px;--rbtn:8px;
+  --shadow:0 2px 16px rgba(58,107,53,.1);
+  --shadow-lg:0 10px 36px rgba(58,107,53,.16);
+  --fd:'DM Serif Display',Georgia,serif;
+  --fb:'Jost',sans-serif;--fu:'Jost',sans-serif;
+  --cta:#3A6B35;--cta-t:#FAFCF8;
+  --tag-bg:#EBF2E4;
+  --bh:scale(1.03) translateY(-1px);--ba:scale(0.97);
+}
+[data-theme="colorful"]{
+  --bg:#FFF8E8;--bg2:#FFEECC;--surface:#FFFCF5;--surface2:#FFEECC;
+  --primary:#E05500;--primary-lt:#F07020;--accent:#0055CC;
+  --text:#1A0800;--text2:#4A2800;--text3:#8A6840;
+  --border:#E05500;--border2:rgba(224,85,0,.25);
+  --ok:#008840;--ok-bg:#E0F4E8;--ok-txt:#003818;
+  --warn:#CC7700;--warn-bg:#FFF4E0;--warn-txt:#3C2000;
+  --no:#CC0020;--no-bg:#FFE0E4;--no-txt:#400008;
+  --r:6px;--rl:8px;--rxl:10px;--rbtn:6px;
+  --shadow:3px 3px 0 #E05500;
+  --shadow-lg:5px 5px 0 #E05500;
+  --fd:'Bebas Neue',sans-serif;
+  --fb:'DM Sans',sans-serif;--fu:'DM Sans',sans-serif;
+  --cta:#E05500;--cta-t:#fff;
+  --tag-bg:#FFEECC;
+  --bh:scale(1.06) translateY(-2px);--ba:scale(0.94);
+}
+[data-theme="pastel"]{
+  --bg:#FFF0FA;--bg2:#FAE4FF;--surface:#FFFCFE;--surface2:#FAE4FF;
+  --primary:#B060C8;--primary-lt:#C888DC;--accent:#60C8B0;
+  --text:#280838;--text2:#6A3888;--text3:#A880C0;
+  --border:#DDA0F0;--border2:#EECCF8;
+  --ok:#50B898;--ok-bg:#E0F4EE;--ok-txt:#0A3028;
+  --warn:#C09040;--warn-bg:#FFF4E0;--warn-txt:#382800;
+  --no:#D05080;--no-bg:#FAE0EA;--no-txt:#380018;
+  --r:20px;--rl:28px;--rxl:36px;--rbtn:50px;
+  --shadow:0 4px 24px rgba(176,96,200,.12);
+  --shadow-lg:0 14px 48px rgba(176,96,200,.2);
+  --fd:'Pacifico',cursive;
+  --fb:'Quicksand',sans-serif;--fu:'Quicksand',sans-serif;
+  --cta:#B060C8;--cta-t:#fff;
+  --tag-bg:#FAE4FF;
+  --bh:scale(1.04) rotate(0.8deg);--ba:scale(0.92) rotate(-0.5deg);
+}
+
+/* =============================================
+   BASE
+   ============================================= */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:var(--fb);font-size:15px;line-height:1.6;
+  min-height:100vh;
+  transition:background .35s,color .35s;
+}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+
+/* =============================================
+   VIEW SYSTEM
+   ============================================= */
+.view{display:none}
+.view.active{display:block}
+
+/* =============================================
+   THEME SWITCHER
+   ============================================= */
+#ts{
+  position:fixed;top:14px;right:14px;z-index:900;
+  display:flex;flex-direction:column;align-items:flex-end;gap:5px;
+}
+#ts-btn{
+  width:40px;height:40px;border-radius:50%;
+  background:var(--surface);border:1.5px solid var(--border);
+  box-shadow:var(--shadow);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;transition:all .25s;color:var(--text);
+}
+#ts-btn:hover{transform:rotate(25deg) scale(1.1)}
+#ts-panel{
+  display:none;flex-direction:column;gap:3px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--rl);padding:7px;
+  box-shadow:var(--shadow-lg);
+}
+#ts-panel.open{display:flex}
+.t-opt{
+  display:flex;align-items:center;gap:8px;
+  padding:5px 10px;border-radius:var(--r);
+  cursor:pointer;border:none;background:transparent;
+  font-family:var(--fu);font-size:12px;color:var(--text2);
+  white-space:nowrap;transition:background .15s;
+}
+.t-opt:hover,.t-opt.on{background:var(--bg2);color:var(--text)}
+.t-sw{width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(0,0,0,.12);flex-shrink:0}
+
+/* =============================================
+   NAV
+   ============================================= */
+#nav{
+  position:sticky;top:0;z-index:800;height:60px;
+  background:var(--surface);border-bottom:1px solid var(--border2);
+  display:flex;align-items:center;padding:0 22px;gap:14px;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  transition:all .35s;
+}
+.brand{
+  font-family:var(--fd);font-size:19px;
+  color:var(--primary);letter-spacing:.02em;flex-shrink:0;
+  cursor:pointer;
+}
+[data-theme="colorful"] .brand{font-size:26px;letter-spacing:.05em}
+.cat-tabs{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+.cat-tabs::-webkit-scrollbar{display:none}
+.ctab{
+  padding:5px 13px;border-radius:50px;
+  border:1px solid var(--border);background:transparent;
+  color:var(--text2);font-family:var(--fu);font-size:12px;font-weight:500;
+  cursor:pointer;white-space:nowrap;transition:all .2s;
+}
+.ctab:hover{background:var(--bg2);color:var(--text)}
+.ctab.on{background:var(--primary);color:var(--cta-t);border-color:var(--primary)}
+
+/* view toggles */
+.nav-action{
+  padding:5px 12px;border-radius:var(--rbtn);
+  border:1px solid var(--border);background:transparent;
+  color:var(--text2);font-family:var(--fu);font-size:12px;font-weight:500;
+  cursor:pointer;white-space:nowrap;transition:all .2s;flex-shrink:0;
+}
+.nav-action:hover{border-color:var(--primary);color:var(--primary)}
+.nav-action.on{background:var(--primary);color:var(--cta-t);border-color:var(--primary)}
+
+/* =============================================
+   BOOKING BAR
+   ============================================= */
+#bar{
+  position:sticky;top:60px;z-index:700;
+  background:var(--primary);
+  padding:0 22px;height:68px;
+  display:flex;align-items:center;gap:10px;
+  box-shadow:0 4px 20px rgba(0,0,0,.12);
+  transition:all .35s;
+}
+[data-theme="anime"] #bar{border-bottom:3px solid var(--text)}
+.df{
+  flex:1;background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.22);
+  border-radius:var(--r);padding:5px 11px;
+  display:flex;flex-direction:column;gap:1px;
+  cursor:pointer;transition:background .2s;min-width:130px;
+}
+.df:hover{background:rgba(255,255,255,.24)}
+.df label{
+  font-family:var(--fu);font-size:9px;font-weight:700;
+  color:rgba(255,255,255,.65);text-transform:uppercase;
+  letter-spacing:.08em;cursor:pointer;
+}
+.df input[type=date]{
+  background:transparent;border:none;outline:none;
+  font-family:var(--fu);font-size:13px;font-weight:700;
+  color:#fff;cursor:pointer;width:100%;color-scheme:dark;
+}
+.darrow{color:rgba(255,255,255,.55);font-size:16px;flex-shrink:0}
+.dur{
+  background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.28);
+  border-radius:var(--r);padding:5px 11px;
+  font-family:var(--fu);font-size:12px;font-weight:700;
+  color:#fff;white-space:nowrap;
+}
+#sbtn{
+  background:rgba(255,255,255,.95);color:var(--primary);
+  border:none;border-radius:var(--rbtn);
+  padding:9px 20px;font-family:var(--fu);
+  font-size:12px;font-weight:700;cursor:pointer;
+  white-space:nowrap;flex-shrink:0;transition:all .2s;
+}
+#sbtn:hover{transform:var(--bh);background:#fff}
+#sbtn:active{transform:var(--ba)}
+
+/* =============================================
+   FILTER BAR
+   ============================================= */
+#fbar{
+  padding:10px 22px;background:var(--bg2);
+  border-bottom:1px solid var(--border2);
+  display:flex;gap:6px;align-items:center;flex-wrap:wrap;
+  transition:background .35s;
+}
+.fl{font-family:var(--fu);font-size:10px;font-weight:700;
+  color:var(--text3);text-transform:uppercase;letter-spacing:.07em}
+.fc{
+  padding:3px 11px;border-radius:50px;
+  border:1px solid var(--border);background:var(--surface);
+  color:var(--text2);font-family:var(--fu);font-size:11px;font-weight:500;
+  cursor:pointer;transition:all .15s;
+}
+.fc:hover{border-color:var(--primary);color:var(--primary)}
+.fc.on{background:var(--primary);border-color:var(--primary);color:var(--cta-t)}
+
+/* =============================================
+   PRODUCT GRID
+   ============================================= */
+#catalog{
+  padding:22px;
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+  gap:18px;max-width:1400px;margin:0 auto;
+}
+.pcard{
+  background:var(--surface);border:1px solid var(--border2);
+  border-radius:var(--rxl);overflow:hidden;
+  box-shadow:var(--shadow);
+  transition:all .3s cubic-bezier(.4,0,.2,1);
+  cursor:pointer;display:flex;flex-direction:column;
+}
+.pcard:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+[data-theme="anime"] .pcard:hover{transform:translateY(-3px) rotate(-.5deg)}
+[data-theme="soft"]  .pcard:hover{transform:translateY(-6px) scale(1.01)}
+[data-theme="colorful"] .pcard:hover{transform:translateY(-2px)}
+
+.cimg{
+  height:190px;background:var(--bg2);position:relative;
+  overflow:hidden;display:flex;align-items:center;justify-content:center;
+}
+.cimg-icon{font-size:68px;opacity:.22;transition:transform .4s ease;user-select:none}
+.pcard:hover .cimg-icon{transform:scale(1.09)}
+.cbadge{
+  position:absolute;top:9px;left:9px;
+  padding:3px 9px;border-radius:50px;
+  font-family:var(--fu);font-size:10px;font-weight:700;
+}
+[data-theme="anime"] .cbadge{border:2px solid var(--text);border-radius:0;box-shadow:2px 2px 0 var(--text)}
+.bok{background:var(--ok-bg);color:var(--ok-txt)}
+.bwarn{background:var(--warn-bg);color:var(--warn-txt)}
+.bno{background:var(--no-bg);color:var(--no-txt)}
+.tag360{
+  position:absolute;bottom:7px;right:7px;
+  background:rgba(0,0,0,.52);color:#fff;
+  font-family:var(--fu);font-size:9px;font-weight:600;
+  padding:2px 7px;border-radius:4px;backdrop-filter:blur(4px);
+}
+.cbody{padding:13px 15px;flex:1;display:flex;flex-direction:column;gap:5px}
+.ccat{font-family:var(--fu);font-size:10px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.07em;color:var(--primary)}
+.cname{font-family:var(--fd);font-size:14px;font-weight:700;
+  color:var(--text);line-height:1.3}
+[data-theme="colorful"] .cname{font-size:19px;line-height:1.1}
+.cattrs{display:flex;gap:4px;flex-wrap:wrap}
+.cattr{
+  background:var(--tag-bg);color:var(--text2);
+  font-family:var(--fu);font-size:10px;
+  padding:2px 7px;border-radius:50px;
+}
+.cstock{font-family:var(--fu);font-size:11px;font-weight:600}
+.cstock.ok{color:var(--ok)}.cstock.warn{color:var(--warn)}.cstock.no{color:var(--no)}
+
+.cfoot{
+  padding:11px 15px;border-top:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--surface2);transition:background .35s;
+}
+.cprice{font-family:var(--fd);font-size:15px;font-weight:700;color:var(--text)}
+[data-theme="colorful"] .cprice{font-size:21px}
+.cprice span{font-family:var(--fu);font-size:10px;font-weight:400;color:var(--text3)}
+.ccta{
+  background:var(--cta);color:var(--cta-t);
+  border:none;border-radius:var(--rbtn);
+  padding:7px 14px;font-family:var(--fu);
+  font-size:11px;font-weight:700;cursor:pointer;transition:all .2s;
+}
+.ccta:hover{transform:var(--bh);filter:brightness(1.1)}
+.ccta:active{transform:var(--ba)}
+[data-theme="anime"] .ccta{border:2px solid var(--text);box-shadow:2px 2px 0 var(--text)}
+.ccta-out{
+  background:transparent;color:var(--text2);
+  border:1px solid var(--border);border-radius:var(--rbtn);
+  padding:7px 12px;font-family:var(--fu);font-size:11px;font-weight:600;
+  cursor:pointer;transition:all .2s;
+}
+.ccta-out:hover{border-color:var(--primary);color:var(--primary)}
+.unavail{opacity:.58;filter:grayscale(.4)}
+.empty-state{
+  grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--text3);
+}
+.empty-state .ei{font-size:44px;margin-bottom:12px}
+.empty-state h3{font-family:var(--fd);font-size:20px;margin-bottom:6px;color:var(--text2)}
+
+/* =============================================
+   MODAL BASE
+   ============================================= */
+.modal{
+  display:none;position:fixed;inset:0;z-index:2000;
+  background:rgba(0,0,0,.48);
+  align-items:center;justify-content:center;
+  padding:20px;backdrop-filter:blur(5px);
+}
+.modal.open{display:flex;animation:fadein .2s ease}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes slideup{from{transform:translateY(22px);opacity:0}to{transform:none;opacity:1}}
+.mbox{
+  background:var(--surface);border-radius:var(--rxl);
+  max-width:680px;width:100%;max-height:88vh;overflow-y:auto;
+  box-shadow:0 28px 70px rgba(0,0,0,.22);
+  border:1px solid var(--border2);animation:slideup .3s ease;
+  position:relative;
+}
+.mcl{
+  position:absolute;top:13px;right:13px;
+  background:var(--bg2);border:none;width:30px;height:30px;
+  border-radius:50%;font-size:15px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text2);z-index:10;transition:background .15s;
+}
+.mcl:hover{background:var(--border)}
+
+/* =============================================
+   DETAIL MODAL
+   ============================================= */
+#dm .dh{
+  height:220px;background:var(--bg2);
+  border-radius:var(--rxl) var(--rxl) 0 0;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;position:relative;
+}
+#dm .dh-icon{font-size:90px;opacity:.18}
+#dm .dbody{padding:22px}
+#dm .dname{font-family:var(--fd);font-size:21px;font-weight:700;color:var(--text);margin-bottom:5px}
+#dm .dcat{font-family:var(--fu);font-size:10px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.07em;color:var(--primary);margin-bottom:12px}
+
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px}
+.ai{
+  background:var(--bg2);border-radius:var(--r);padding:8px 11px;
+  font-family:var(--fu);font-size:12px;
+}
+.ak{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em}
+.av{color:var(--text);font-weight:600;margin-top:2px}
+
+.pg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-bottom:14px}
+.pc{
+  background:var(--bg2);border-radius:var(--rl);padding:11px;
+  text-align:center;border:1.5px solid transparent;
+  cursor:pointer;transition:border-color .2s,background .2s;
+}
+.pc.sel{border-color:var(--primary);background:var(--surface)}
+.pc .pl{font-family:var(--fu);font-size:10px;font-weight:600;
+  color:var(--text3);text-transform:uppercase;margin-bottom:3px}
+.pc .pv{font-family:var(--fd);font-size:17px;font-weight:700;color:var(--text)}
+[data-theme="colorful"] .pc .pv{font-size:22px}
+.pc .ps{font-family:var(--fu);font-size:10px;color:var(--text3)}
+
+.qctrl{
+  display:inline-flex;align-items:center;
+  border:1px solid var(--border);border-radius:var(--rbtn);overflow:hidden;
+}
+.qb{
+  width:34px;height:34px;background:var(--bg2);border:none;
+  font-size:17px;cursor:pointer;color:var(--text);
+  font-weight:600;transition:background .15s;
+}
+.qb:hover{background:var(--border)}
+.qn{
+  width:42px;text-align:center;font-family:var(--fu);
+  font-size:14px;font-weight:700;color:var(--text);
+}
+.total-row{
+  display:flex;align-items:baseline;gap:6px;margin:12px 0 16px;
+  font-family:var(--fu);
+}
+.total-val{font-family:var(--fd);font-size:22px;font-weight:700;color:var(--text)}
+.total-dep{font-size:11px;color:var(--text3)}
+
+/* mini calendar */
+.mcal{margin-top:14px}
+.mcal-head{font-family:var(--fu);font-size:11px;font-weight:600;color:var(--no);margin-bottom:8px}
+.mcal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.mcal-dow{font-size:9px;color:var(--text3);text-align:center;padding:2px 0;font-family:var(--fu)}
+.mcd{
+  height:26px;border-radius:var(--r);display:flex;
+  align-items:center;justify-content:center;
+  font-size:10px;font-family:var(--fu);transition:all .15s;
+  cursor:pointer;
+}
+.mcd.avail{background:var(--ok-bg);color:var(--ok-txt);font-weight:600}
+.mcd.avail:hover{filter:brightness(.95)}
+.mcd.booked{background:var(--no-bg);color:var(--no-txt);text-decoration:line-through;cursor:default}
+.mcd.today{outline:2px solid var(--primary)}
+.mcd.empty{background:transparent}
+.mcal-legend{display:flex;gap:10px;margin-top:6px;font-size:10px;color:var(--text3);font-family:var(--fu)}
+.mcal-legend span{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:3px;vertical-align:middle}
+
+/* =============================================
+   CTA MODAL
+   ============================================= */
+#cm .cmbox{padding:26px}
+#cm .ctitle{font-family:var(--fd);font-size:18px;font-weight:700;color:var(--text);margin-bottom:13px}
+#cm .cprev{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--rl);padding:13px;
+  font-family:'Courier New',monospace;font-size:12px;
+  line-height:1.85;color:var(--text2);margin-bottom:15px;
+  white-space:pre-wrap;
+}
+.cta-line{
+  width:100%;background:#00b900;color:#fff;border:none;
+  border-radius:var(--rbtn);padding:12px;
+  font-family:var(--fu);font-size:13px;font-weight:700;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  margin-bottom:7px;transition:all .2s;
+}
+.cta-line:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.cta-msg{
+  width:100%;background:#0084ff;color:#fff;border:none;
+  border-radius:var(--rbtn);padding:12px;
+  font-family:var(--fu);font-size:13px;font-weight:700;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  transition:all .2s;
+}
+.cta-msg:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.chint{text-align:center;font-family:var(--fu);font-size:11px;color:var(--text3);margin-top:9px}
+
+/* =============================================
+   ADMIN PANEL VIEW
+   ============================================= */
+#admin-view{padding:24px;max-width:1100px;margin:0 auto}
+.adm-title{font-family:var(--fd);font-size:26px;font-weight:700;color:var(--text);margin-bottom:20px}
+[data-theme="colorful"] .adm-title{font-size:34px}
+
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.stat-card{
+  background:var(--surface);border:1px solid var(--border2);
+  border-radius:var(--rl);padding:16px 18px;
+  box-shadow:var(--shadow);
+}
+.stat-n{font-family:var(--fd);font-size:28px;font-weight:700;color:var(--primary);line-height:1}
+[data-theme="colorful"] .stat-n{font-size:36px}
+.stat-l{font-family:var(--fu);font-size:11px;color:var(--text3);margin-top:4px;text-transform:uppercase;letter-spacing:.06em}
+
+.sec-title{font-family:var(--fu);font-size:11px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.07em;color:var(--text3);margin-bottom:10px}
+
+.adm-table{width:100%;border-collapse:collapse;font-family:var(--fu);font-size:12px}
+.adm-table th{
+  text-align:left;padding:8px 12px;font-weight:600;font-size:10px;
+  text-transform:uppercase;letter-spacing:.06em;color:var(--text3);
+  border-bottom:1px solid var(--border2);
+}
+.adm-table td{padding:10px 12px;border-bottom:1px solid var(--border2);color:var(--text2)}
+.adm-table tr:hover td{background:var(--bg2)}
+.adm-table tr:last-child td{border-bottom:none}
+
+.st-badge{
+  display:inline-block;padding:2px 9px;border-radius:50px;
+  font-size:10px;font-weight:700;
+}
+.st-pending{background:var(--warn-bg);color:var(--warn-txt)}
+.st-confirmed{background:var(--ok-bg);color:var(--ok-txt)}
+.st-cancelled{background:var(--no-bg);color:var(--no-txt)}
+
+.adm-btn{
+  padding:4px 10px;border-radius:var(--rbtn);border:1px solid var(--border);
+  background:transparent;font-family:var(--fu);font-size:11px;
+  cursor:pointer;color:var(--text2);transition:all .15s;
+}
+.adm-btn:hover{border-color:var(--primary);color:var(--primary)}
+.adm-btn.confirm{background:var(--ok-bg);border-color:var(--ok);color:var(--ok-txt)}
+.adm-btn.cancel{background:var(--no-bg);border-color:var(--no);color:var(--no-txt)}
+
+/* add product form */
+.form-row{display:flex;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.form-col{flex:1;min-width:160px}
+.form-label{font-family:var(--fu);font-size:11px;font-weight:600;color:var(--text2);margin-bottom:4px;display:block}
+.form-inp,select.form-inp,textarea.form-inp{
+  width:100%;padding:8px 11px;font-size:12px;font-family:var(--fu);
+  border:1px solid var(--border);border-radius:var(--r);
+  background:var(--surface);color:var(--text);outline:none;
+  transition:border-color .2s;
+}
+.form-inp:focus{border-color:var(--primary)}
+textarea.form-inp{min-height:64px;resize:vertical}
+.form-btn{
+  background:var(--cta);color:var(--cta-t);
+  border:none;border-radius:var(--rbtn);
+  padding:9px 22px;font-family:var(--fu);
+  font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;
+}
+.form-btn:hover{transform:var(--bh);filter:brightness(1.1)}
+.form-btn-sec{
+  background:transparent;color:var(--text2);
+  border:1px solid var(--border);border-radius:var(--rbtn);
+  padding:9px 18px;font-family:var(--fu);font-size:13px;
+  cursor:pointer;transition:all .2s;
+}
+.form-btn-sec:hover{border-color:var(--primary);color:var(--primary)}
+
+.card-section{
+  background:var(--surface);border:1px solid var(--border2);
+  border-radius:var(--rl);padding:18px 20px;
+  box-shadow:var(--shadow);margin-bottom:18px;
+}
+
+/* =============================================
+   LOADING OVERLAY
+   ============================================= */
+#loading{
+  display:none;position:fixed;inset:0;z-index:9000;
+  background:var(--bg);
+  align-items:center;justify-content:center;flex-direction:column;gap:14px;
+}
+#loading.show{display:flex}
+.lbar-w{width:220px;height:7px;background:var(--bg2);border-radius:50px;overflow:hidden;border:1px solid var(--border)}
+[data-theme="anime"] .lbar-w{border-radius:0;border:2px solid var(--text)}
+[data-theme="colorful"] .lbar-w{border-radius:0}
+.lbar{height:100%;background:var(--primary);width:0%;border-radius:50px;transition:width .09s linear}
+[data-theme="anime"] .lbar,[data-theme="colorful"] .lbar{border-radius:0}
+.llabel{font-family:var(--fu);font-size:12px;font-weight:600;color:var(--text2)}
+
+/* =============================================
+   PARTICLES & EFFECTS
+   ============================================= */
+.par{position:fixed;pointer-events:none;z-index:9500}
+.spark{width:7px;height:7px;border-radius:50%;animation:sfade .55s ease-out forwards}
+@keyframes sfade{0%{transform:scale(0) rotate(0);opacity:1}100%{transform:scale(2.4) rotate(180deg);opacity:0}}
+.leaf{width:9px;height:9px;background:var(--primary);
+  clip-path:ellipse(50% 80% at 50% 20%);
+  animation:lfade 1.9s ease-out forwards}
+@keyframes lfade{0%{transform:translate(0,0) rotate(0);opacity:.9}100%{transform:translate(65px,55px) rotate(55deg);opacity:0}}
+.balloon{position:fixed;pointer-events:none;z-index:1;animation:bup 8s ease-in forwards;opacity:.5}
+@keyframes bup{0%{transform:translateY(100vh) rotate(-8deg);opacity:.6}100%{transform:translateY(-20vh) rotate(8deg);opacity:0}}
+.speech{
+  position:fixed;bottom:70px;right:16px;
+  background:var(--surface);border:2px solid var(--text);
+  padding:9px 14px;font-family:var(--fu);
+  font-size:12px;font-weight:700;color:var(--text);
+  z-index:8000;max-width:210px;
+  animation:popin .25s cubic-bezier(.4,0,.2,1);
+  box-shadow:3px 3px 0 var(--text);
+}
+@keyframes popin{0%{transform:scale(.5) rotate(-4deg);opacity:0}80%{transform:scale(1.06) rotate(1deg)}100%{transform:scale(1);opacity:1}}
+
+/* =============================================
+   TOAST
+   ============================================= */
+#toast{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:var(--text);color:var(--surface);
+  padding:10px 20px;border-radius:var(--rl);
+  font-family:var(--fu);font-size:13px;font-weight:600;
+  z-index:9999;transition:transform .3s cubic-bezier(.4,0,.2,1);
+  white-space:nowrap;pointer-events:none;
+}
+#toast.show{transform:translateX(-50%) translateY(0)}
+
+/* =============================================
+   LOOKBOOK VIEW
+   ============================================= */
+#lookbook-view{padding:0 0 3rem}
+
+/* Feed header */
+.lb-header{
+  padding:28px 22px 0;max-width:680px;margin:0 auto;
+}
+.lb-title{
+  font-family:var(--fd);font-size:28px;font-weight:700;
+  color:var(--text);line-height:1.15;margin-bottom:4px;
+}
+[data-theme="colorful"] .lb-title{font-size:38px}
+.lb-desc{
+  font-family:var(--fb);font-size:14px;color:var(--text2);
+  line-height:1.6;margin-bottom:18px;
+}
+.lb-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:24px}
+.lb-tag{
+  padding:4px 12px;border-radius:50px;
+  border:1px solid var(--border);background:var(--surface);
+  color:var(--text2);font-family:var(--fu);font-size:11px;
+  font-weight:500;cursor:pointer;transition:all .15s;
+}
+.lb-tag:hover,.lb-tag.on{
+  background:var(--primary);border-color:var(--primary);
+  color:var(--cta-t);
+}
+.lb-divider{border:none;border-top:1px solid var(--border2);margin:0 0 24px}
+
+/* Post feed — single column social-style */
+.lb-feed{
+  max-width:680px;margin:0 auto;padding:0 22px;
+  display:flex;flex-direction:column;gap:24px;
+}
+
+/* Post card */
+.post-card{
+  background:var(--surface);border:1px solid var(--border2);
+  border-radius:var(--rxl);overflow:hidden;
+  box-shadow:var(--shadow);transition:box-shadow .25s;
+}
+.post-card:hover{box-shadow:var(--shadow-lg)}
+[data-theme="anime"] .post-card{box-shadow:4px 4px 0 var(--text)}
+[data-theme="anime"] .post-card:hover{box-shadow:6px 6px 0 var(--text)}
+
+/* Post author row */
+.post-author{
+  display:flex;align-items:center;gap:10px;
+  padding:14px 16px 10px;
+}
+.post-avatar{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--primary);display:flex;align-items:center;justify-content:center;
+  font-size:16px;flex-shrink:0;color:var(--cta-t);font-family:var(--fu);font-weight:700;
+}
+.post-author-info{flex:1}
+.post-author-name{
+  font-family:var(--fu);font-size:13px;font-weight:600;color:var(--text);
+}
+.post-date{
+  font-family:var(--fu);font-size:11px;color:var(--text3);margin-top:1px;
+}
+.post-cat-badge{
+  font-family:var(--fu);font-size:10px;font-weight:600;
+  padding:3px 10px;border-radius:50px;
+  background:var(--tag-bg);color:var(--text2);
+}
+[data-theme="anime"] .post-cat-badge{border-radius:0;border:1.5px solid var(--text)}
+
+/* Post images */
+.post-images{position:relative;overflow:hidden;background:var(--bg2)}
+.post-img-single{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.post-img-placeholder{
+  width:100%;aspect-ratio:4/3;display:flex;align-items:center;
+  justify-content:center;background:var(--bg2);font-size:64px;opacity:.2;
+}
+.post-img-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.post-img-grid-2 .post-img-single{aspect-ratio:1}
+.post-img-grid-3{display:grid;grid-template-columns:2fr 1fr;gap:2px}
+.post-img-grid-3 .post-img-main{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.post-img-grid-3 .post-img-sub{display:grid;grid-template-rows:1fr 1fr;gap:2px}
+.post-img-grid-3 .post-img-sub img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.post-img-count{
+  position:absolute;bottom:10px;right:10px;
+  background:rgba(0,0,0,.55);color:#fff;
+  font-family:var(--fu);font-size:11px;font-weight:600;
+  padding:3px 9px;border-radius:20px;
+  backdrop-filter:blur(4px);
+}
+
+/* Post body */
+.post-body{padding:14px 16px}
+.post-headline{
+  font-family:var(--fd);font-size:17px;font-weight:700;
+  color:var(--text);line-height:1.35;margin-bottom:8px;
+}
+[data-theme="colorful"] .post-headline{font-size:22px;line-height:1.1}
+.post-text{
+  font-family:var(--fb);font-size:14px;color:var(--text2);
+  line-height:1.7;margin-bottom:10px;
+}
+.post-hashtags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px}
+.post-hashtag{
+  font-family:var(--fu);font-size:12px;color:var(--primary);
+  font-weight:500;
+}
+.post-actions{
+  display:flex;gap:6px;align-items:center;
+  padding-top:10px;border-top:1px solid var(--border2);
+}
+.post-action-btn{
+  display:flex;align-items:center;gap:5px;
+  padding:6px 12px;border-radius:var(--rbtn);
+  border:1px solid var(--border);background:transparent;
+  color:var(--text2);font-family:var(--fu);font-size:12px;
+  font-weight:500;cursor:pointer;transition:all .15s;
+}
+.post-action-btn:hover{border-color:var(--primary);color:var(--primary)}
+.post-action-btn.share-line{background:#00b900;color:#fff;border-color:#00b900}
+.post-action-btn.share-line:hover{filter:brightness(1.08)}
+.post-action-btn.share-fb{background:#1877f2;color:#fff;border-color:#1877f2}
+
+/* Read more expand */
+.post-text-truncated{
+  display:-webkit-box;-webkit-line-clamp:3;
+  -webkit-box-orient:vertical;overflow:hidden;
+}
+.post-read-more{
+  background:none;border:none;color:var(--primary);
+  font-family:var(--fu);font-size:12px;font-weight:600;
+  cursor:pointer;padding:0;margin-top:4px;
+}
+
+/* ── ADMIN: Write Post Modal ── */
+#write-modal{
+  display:none;position:fixed;inset:0;z-index:4000;
+  background:rgba(0,0,0,.5);align-items:flex-start;
+  justify-content:center;padding:20px;
+  backdrop-filter:blur(5px);overflow-y:auto;
+}
+#write-modal.open{display:flex;animation:fadein .2s ease}
+#write-box{
+  background:var(--surface);border-radius:var(--rxl);
+  width:100%;max-width:680px;
+  box-shadow:0 28px 70px rgba(0,0,0,.22);
+  border:1px solid var(--border2);
+  animation:slideup .3s ease;
+  margin:auto;
+}
+.write-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 22px;border-bottom:1px solid var(--border2);
+}
+.write-title{font-family:var(--fd);font-size:18px;font-weight:700;color:var(--text)}
+.write-body{padding:20px 22px;display:flex;flex-direction:column;gap:14px}
+.write-field label{
+  font-family:var(--fu);font-size:11px;font-weight:600;
+  color:var(--text2);text-transform:uppercase;letter-spacing:.06em;
+  display:block;margin-bottom:5px;
+}
+.write-inp{
+  width:100%;padding:9px 12px;font-size:13px;font-family:var(--fu);
+  border:1px solid var(--border);border-radius:var(--r);
+  background:var(--surface);color:var(--text);outline:none;
+  transition:border-color .2s;
+}
+.write-inp:focus{border-color:var(--primary)}
+textarea.write-inp{min-height:110px;resize:vertical;font-family:var(--fb);font-size:14px;line-height:1.65}
+.write-img-area{
+  border:1.5px dashed var(--border);border-radius:var(--rl);
+  padding:18px;text-align:center;cursor:pointer;transition:all .2s;
+  background:var(--bg2);
+}
+.write-img-area:hover{border-color:var(--primary);background:var(--surface)}
+.write-img-area p{font-family:var(--fu);font-size:12px;color:var(--text3);margin-top:6px}
+.img-preview-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.img-preview-item{
+  aspect-ratio:1;border-radius:var(--r);background:var(--bg2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;opacity:.3;border:1px solid var(--border2);
+  position:relative;overflow:hidden;
+}
+.img-preview-item .rm-img{
+  position:absolute;top:3px;right:3px;
+  width:18px;height:18px;border-radius:50%;background:rgba(0,0,0,.6);
+  color:#fff;font-size:11px;border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* Social publish step */
+.social-select{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.social-opt{
+  display:flex;align-items:center;gap:7px;
+  padding:8px 14px;border-radius:var(--rl);
+  border:1.5px solid var(--border);background:var(--surface);
+  cursor:pointer;transition:all .2s;font-family:var(--fu);font-size:12px;font-weight:500;
+}
+.social-opt.sel{border-color:var(--primary);background:var(--tag-bg)}
+.social-opt .s-icon{width:22px;height:22px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:13px}
+
+/* Log table */
+.log-table{width:100%;border-collapse:collapse;font-family:var(--fu);font-size:12px;margin-top:10px}
+.log-table th{
+  text-align:left;padding:7px 10px;font-size:10px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.06em;color:var(--text3);
+  border-bottom:1px solid var(--border2);
+}
+.log-table td{padding:9px 10px;border-bottom:1px solid var(--border2);color:var(--text2)}
+.log-table tr:last-child td{border-bottom:none}
+.log-table tr:hover td{background:var(--bg2)}
+.log-status{display:inline-block;font-size:10px;padding:2px 8px;border-radius:50px;font-weight:600}
+.ls-pub{background:var(--ok-bg);color:var(--ok-txt)}
+.ls-draft{background:var(--warn-bg);color:var(--warn-txt)}
+.ls-sched{background:var(--tag-bg);color:var(--text2)}
+
+/* Write post step indicator */
+.step-bar{display:flex;gap:0;margin-bottom:18px}
+.step-item{
+  flex:1;text-align:center;padding:8px 4px;
+  font-family:var(--fu);font-size:11px;font-weight:600;
+  color:var(--text3);border-bottom:2px solid var(--border2);
+  transition:all .2s;
+}
+.step-item.on{color:var(--primary);border-bottom-color:var(--primary)}
+.step-item.done{color:var(--ok);border-bottom-color:var(--ok)}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media(max-width:768px){
+  #bar{flex-wrap:wrap;height:auto;padding:10px 14px;gap:7px}
+  #catalog{padding:14px;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}
+  .cimg{height:140px}.cimg-icon{font-size:48px}
+  .stats-row{grid-template-columns:1fr 1fr}
+  .ag{grid-template-columns:1fr 1fr}
+  .pg{grid-template-columns:1fr 1fr 1fr}
+  #admin-view{padding:14px}
+}
+
+/* =============================================
+   ADMIN LOGIN MODAL
+   ============================================= */
+#login-modal{
+  display:none;position:fixed;inset:0;z-index:9800;
+  background:rgba(0,0,0,.55);align-items:center;justify-content:center;
+  padding:20px;backdrop-filter:blur(8px);
+}
+#login-modal.open{display:flex;animation:fadein .2s ease}
+#login-box{
+  background:var(--surface);border-radius:var(--rxl);
+  max-width:360px;width:100%;padding:32px;
+  box-shadow:0 32px 80px rgba(0,0,0,.25);
+  border:1px solid var(--border2);
+  animation:slideup .3s ease;text-align:center;
+}
+.login-icon{font-size:40px;margin-bottom:12px}
+.login-title{font-family:var(--fd);font-size:20px;font-weight:700;
+  color:var(--text);margin-bottom:4px}
+.login-sub{font-family:var(--fu);font-size:12px;color:var(--text3);margin-bottom:20px}
+.login-inp{
+  width:100%;padding:10px 14px;font-size:14px;font-family:var(--fu);
+  border:1.5px solid var(--border);border-radius:var(--r);
+  background:var(--bg2);color:var(--text);outline:none;
+  text-align:center;letter-spacing:.15em;margin-bottom:10px;
+  transition:border-color .2s;
+}
+.login-inp:focus{border-color:var(--primary)}
+.login-btn{
+  width:100%;background:var(--cta);color:var(--cta-t);
+  border:none;border-radius:var(--rbtn);padding:11px;
+  font-family:var(--fu);font-size:14px;font-weight:700;
+  cursor:pointer;transition:all .2s;margin-bottom:8px;
+}
+.login-btn:hover{filter:brightness(1.08)}
+.login-err{font-family:var(--fu);font-size:12px;
+  color:var(--no);display:none;margin-bottom:8px}
+.login-hint{font-family:var(--fu);font-size:11px;color:var(--text3)}
+/* Admin bar - hidden by default, shown when logged in */
+#admin-bar{
+  display:none;
+  position:fixed;bottom:0;left:0;right:0;z-index:600;
+  background:var(--text);color:var(--surface);
+  padding:8px 20px;
+  display:none;align-items:center;justify-content:space-between;
+  font-family:var(--fu);font-size:12px;
+}
+#admin-bar.show{display:flex}
+.admin-bar-btn{
+  background:var(--surface);color:var(--text);
+  border:none;border-radius:var(--rbtn);
+  padding:5px 14px;font-family:var(--fu);font-size:12px;font-weight:600;
+  cursor:pointer;transition:all .15s;margin-left:8px;
+}
+.admin-bar-btn:hover{opacity:.85}
+.admin-bar-btn.danger{background:var(--no-bg);color:var(--no-txt)}
+
+</style>
+</head>
+<body>
+
+<!-- THEME SWITCHER -->
+<div id="ts">
+  <button id="ts-btn" onclick="toggleTS()" title="เปลี่ยนธีม">🎨</button>
+  <div id="ts-panel">
+    <button class="t-opt on" onclick="setTheme('earth',this)"><div class="t-sw" style="background:#6B4226"></div>Earth Tone</button>
+    <button class="t-opt" onclick="setTheme('anime',this)"><div class="t-sw" style="background:#FF2D6B"></div>Anime</button>
+    <button class="t-opt" onclick="setTheme('soft',this)"><div class="t-sw" style="background:#D9649A"></div>Soft</button>
+    <button class="t-opt" onclick="setTheme('natural',this)"><div class="t-sw" style="background:#3A6B35"></div>Natural</button>
+    <button class="t-opt" onclick="setTheme('colorful',this)"><div class="t-sw" style="background:#E05500"></div>Colorful</button>
+    <button class="t-opt" onclick="setTheme('pastel',this)"><div class="t-sw" style="background:#B060C8"></div>Pastel</button>
+  </div>
+</div>
+
+<!-- LOADING -->
+<div id="loading">
+  <div class="llabel" id="llabel">กำลังค้นหาสต็อก...</div>
+  <div class="lbar-w"><div class="lbar" id="lbar"></div></div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="brand" onclick="showView('catalog')">หุ่นโชว์เช่า</div>
+  <div class="cat-tabs">
+    <button class="ctab on" onclick="filterCat('all',this)">ทั้งหมด</button>
+    <button class="ctab" onclick="filterCat('male',this)">หุ่นชาย</button>
+    <button class="ctab" onclick="filterCat('female',this)">หุ่นหญิง</button>
+    <button class="ctab" onclick="filterCat('kid',this)">หุ่นเด็ก</button>
+    <button class="ctab" onclick="filterCat('fabric',this)">หุ่นผ้า</button>
+    <button class="ctab" onclick="filterCat('accessory',this)">โชว์สร้อย/หมวก</button>
+  </div>
+  <button class="nav-action" id="nav-lookbook" onclick="showView('lookbook')">📖 Lookbook</button>
+</nav>
+
+<!-- BOOKING BAR -->
+<div id="bar">
+  <div class="df"><label for="ds">📅 วันเริ่มเช่า</label><input type="date" id="ds" onchange="updDur()"></div>
+  <div class="darrow">→</div>
+  <div class="df"><label for="de">📅 วันคืนสินค้า</label><input type="date" id="de" onchange="updDur()"></div>
+  <div class="dur" id="dur">เลือกวันที่</div>
+  <button id="sbtn" onclick="doSearch()">ค้นหาสต็อก</button>
+</div>
+
+<!-- FILTER BAR -->
+<div id="fbar">
+  <span class="fl">กรอง:</span>
+  <button class="fc on" onclick="filterPose('all',this)">ทุกท่าทาง</button>
+  <button class="fc" onclick="filterPose('stand',this)">ยืนตรง</button>
+  <button class="fc" onclick="filterPose('pose',this)">โพสท่า</button>
+  <button class="fc" onclick="filterPose('sit',this)">นั่ง</button>
+  <button class="fc" onclick="filterPose('half',this)">ครึ่งตัว</button>
+</div>
+
+<!-- CATALOG VIEW -->
+<div id="catalog-view" class="view active">
+  <main id="catalog"></main>
+</div>
+
+<!-- ADMIN VIEW -->
+<div id="admin-view" class="view">
+  <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:20px">
+    <div class="adm-title">Admin Dashboard</div>
+    <button class="form-btn-sec" onclick="showView('catalog')" style="font-size:12px;padding:6px 14px">← กลับหน้าร้าน</button>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-row" id="adm-stats"></div>
+
+  <!-- Bookings table -->
+  <div class="card-section">
+    <div class="sec-title" style="margin-bottom:14px">รายการจองทั้งหมด</div>
+    <div style="overflow-x:auto">
+      <table class="adm-table" id="adm-table">
+        <thead>
+          <tr>
+            <th>สินค้า</th><th>วันเช่า</th><th>วัน</th>
+            <th>จำนวน</th><th>ราคา</th><th>ลูกค้า</th>
+            <th>ช่องทาง</th><th>สถานะ</th><th>จัดการ</th>
+          </tr>
+        </thead>
+        <tbody id="adm-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Add product -->
+  <div class="card-section">
+    <div class="sec-title" style="margin-bottom:14px">เพิ่มสินค้าใหม่</div>
+    <div class="form-row">
+      <div class="form-col">
+        <label class="form-label">หมวดหมู่ *</label>
+        <select id="f-cat" class="form-inp" onchange="renderDynAttrs()">
+          <option value="male">หุ่นโชว์ชาย</option>
+          <option value="female">หุ่นโชว์หญิง</option>
+          <option value="kid">หุ่นโชว์เด็ก</option>
+          <option value="fabric">หุ่นผ้า</option>
+          <option value="accessory">โชว์สร้อย/หมวก</option>
+        </select>
+      </div>
+      <div class="form-col" style="flex:2">
+        <label class="form-label">ชื่อสินค้า *</label>
+        <input type="text" id="f-name" class="form-inp" placeholder="เช่น หุ่นชายยืนตรง สีเนื้อ รุ่น A">
+      </div>
+      <div class="form-col" style="max-width:120px">
+        <label class="form-label">จำนวนในคลัง *</label>
+        <input type="number" id="f-stock" class="form-inp" value="1" min="1">
+      </div>
+    </div>
+    <div id="dyn-attrs" class="form-row"></div>
+    <div class="form-row">
+      <div class="form-col">
+        <label class="form-label">ราคา/วัน (฿)</label>
+        <input type="number" id="f-pd" class="form-inp" placeholder="150">
+      </div>
+      <div class="form-col">
+        <label class="form-label">แพ็ก 3 วัน (฿)</label>
+        <input type="number" id="f-p3" class="form-inp" placeholder="380">
+      </div>
+      <div class="form-col">
+        <label class="form-label">แพ็ก 7 วัน (฿)</label>
+        <input type="number" id="f-p7" class="form-inp" placeholder="800">
+      </div>
+      <div class="form-col">
+        <label class="form-label">มัดจำ (฿)</label>
+        <input type="number" id="f-dep" class="form-inp" placeholder="500">
+      </div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="form-btn" onclick="addProduct()">+ เพิ่มสินค้า</button>
+      <button class="form-btn-sec" onclick="clearForm()">ล้างฟอร์ม</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOOKBOOK VIEW -->
+<div id="lookbook-view" class="view">
+  <div class="lb-header">
+    <div class="lb-title" id="lb-title">Lookbook</div>
+    <div class="lb-desc">เคล็ดลับการจัดแสดงสินค้า · แรงบันดาลใจ · โปรโมชันพิเศษ</div>
+    <div class="lb-tags" id="lb-tags"></div>
+  </div>
+  <hr class="lb-divider">
+  <div class="lb-feed" id="lb-feed"></div>
+</div>
+
+<!-- WRITE POST MODAL -->
+<div id="write-modal" onclick="closeWriteModal(event)">
+  <div id="write-box">
+    <div class="write-head">
+      <div class="write-title" id="write-modal-title">✍️ เขียนบทความใหม่</div>
+      <button class="mcl" onclick="closeWriteModalBtn()" style="position:static">✕</button>
+    </div>
+
+    <!-- Step indicator -->
+    <div style="padding:0 22px;padding-top:16px">
+      <div class="step-bar" id="write-steps">
+        <div class="step-item on" id="ws-1">1 · เขียนบทความ</div>
+        <div class="step-item" id="ws-2">2 · เพิ่มภาพ</div>
+        <div class="step-item" id="ws-3">3 · เผยแพร่</div>
+      </div>
+    </div>
+
+    <!-- Step 1: Write -->
+    <div class="write-body" id="write-step-1">
+      <div class="write-field">
+        <label>หมวดหมู่บทความ</label>
+        <select id="wp-cat" class="write-inp">
+          <option value="tips">💡 เคล็ดลับการใช้งาน</option>
+          <option value="lookbook">✨ Lookbook / แรงบันดาลใจ</option>
+          <option value="promo">🎁 โปรโมชันพิเศษ</option>
+          <option value="news">📢 ข่าวสารร้าน</option>
+          <option value="howto">📚 How-to Guide</option>
+        </select>
+      </div>
+      <div class="write-field">
+        <label>หัวเรื่อง *</label>
+        <input type="text" id="wp-title" class="write-inp" placeholder="เช่น: 5 เทคนิคจัดร้านให้ดูโปรด้วยหุ่นโชว์">
+      </div>
+      <div class="write-field">
+        <label>เนื้อหาบทความ *</label>
+        <textarea id="wp-body" class="write-inp" placeholder="เขียนบทความที่นี่...&#10;&#10;รองรับการขึ้นบรรทัดใหม่ ใส่ข้อมูล เคล็ดลับ หรือโปรโมชันได้เลย"></textarea>
+      </div>
+      <div class="write-field">
+        <label>Hashtags (คั่นด้วย space หรือ #)</label>
+        <input type="text" id="wp-tags" class="write-inp" placeholder="#หุ่นโชว์ #จัดร้าน #แมนเนกวิน">
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button class="form-btn-sec" onclick="closeWriteModalBtn()">ยกเลิก</button>
+        <button class="form-btn" onclick="writeStep(2)">ถัดไป: เพิ่มภาพ →</button>
+      </div>
+    </div>
+
+    <!-- Step 2: Images -->
+    <div class="write-body" id="write-step-2" style="display:none">
+      <div class="write-field">
+        <label>ภาพประกอบบทความ (สูงสุด 9 รูป)</label>
+        <div class="write-img-area" onclick="addMockImage()">
+          <div style="font-size:32px">🖼️</div>
+          <p>คลิกเพื่อเพิ่มภาพ (จำลอง)<br>PNG, JPG, WebP · ขนาดแนะนำ 1200×900px</p>
+        </div>
+        <div class="img-preview-grid" id="img-preview-grid"></div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:space-between;margin-top:4px">
+        <button class="form-btn-sec" onclick="writeStep(1)">← ย้อนกลับ</button>
+        <button class="form-btn" onclick="writeStep(3)">ถัดไป: เผยแพร่ →</button>
+      </div>
+    </div>
+
+    <!-- Step 3: Publish -->
+    <div class="write-body" id="write-step-3" style="display:none">
+      <div style="background:var(--bg2);border-radius:var(--rl);padding:14px 16px;margin-bottom:4px">
+        <div style="font-family:var(--fu);font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">ตัวอย่างบทความ</div>
+        <div id="preview-headline" style="font-family:var(--fd);font-size:16px;font-weight:700;color:var(--text);margin-bottom:4px"></div>
+        <div id="preview-excerpt" style="font-family:var(--fb);font-size:13px;color:var(--text2);line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden"></div>
+      </div>
+
+      <div class="write-field">
+        <label>เผยแพร่บนเว็บ</label>
+        <div style="display:flex;gap:10px">
+          <label style="display:flex;align-items:center;gap:6px;font-family:var(--fu);font-size:13px;color:var(--text2);cursor:pointer">
+            <input type="radio" name="pub-web" value="now" checked> เผยแพร่ทันที
+          </label>
+          <label style="display:flex;align-items:center;gap:6px;font-family:var(--fu);font-size:13px;color:var(--text2);cursor:pointer">
+            <input type="radio" name="pub-web" value="draft"> บันทึกแบบร่าง
+          </label>
+        </div>
+      </div>
+
+      <div class="write-field">
+        <label>ต้องการโพสต์ไปโซเชียลมีเดียอัตโนมัติด้วยไหม?</label>
+        <div class="social-select" id="social-select">
+          <div class="social-opt" onclick="toggleSocial(this,'line_voom')" data-platform="line_voom">
+            <div class="s-icon" style="background:#00b900">💬</div> LINE Voom
+          </div>
+          <div class="social-opt" onclick="toggleSocial(this,'facebook')" data-platform="facebook">
+            <div class="s-icon" style="background:#1877f2">📘</div> Facebook
+          </div>
+          <div class="social-opt" onclick="toggleSocial(this,'tiktok')" data-platform="tiktok">
+            <div class="s-icon" style="background:#010101;color:#fff">🎵</div> TikTok
+          </div>
+          <div class="social-opt" onclick="toggleSocial(this,'ig')" data-platform="ig">
+            <div class="s-icon" style="background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)">📸</div> Instagram
+          </div>
+        </div>
+        <div style="font-family:var(--fu);font-size:11px;color:var(--text3);margin-top:6px">
+          * โซเชียลที่เลือกจะใช้ข้อความและภาพจากบทความนี้โดยอัตโนมัติ
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;justify-content:space-between;margin-top:4px">
+        <button class="form-btn-sec" onclick="writeStep(2)">← ย้อนกลับ</button>
+        <button class="form-btn" onclick="publishPost()" id="pub-btn">🚀 เผยแพร่บทความ</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="dm" class="modal" onclick="closeDM(event)">
+  <div class="mbox" style="max-width:680px">
+    <button class="mcl" onclick="closeDMBtn()">✕</button>
+    <div class="dh" id="dm-header">
+      <div class="dh-icon" id="dm-icon"></div>
+      <div class="cbadge" id="dm-badge" style="position:absolute;top:12px;left:12px"></div>
+    </div>
+    <div class="dbody">
+      <div class="dcat" id="dm-cat"></div>
+      <div class="dname" id="dm-name"></div>
+      <div class="ag" id="dm-attrs"></div>
+      <div class="sec-title">ราคาเช่า</div>
+      <div class="pg" id="dm-pricing"></div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">
+        <span style="font-family:var(--fu);font-size:12px;color:var(--text2)">จำนวน:</span>
+        <div class="qctrl">
+          <button class="qb" onclick="chgQty(-1)">−</button>
+          <div class="qn" id="dm-qty">1</div>
+          <button class="qb" onclick="chgQty(1)">+</button>
+        </div>
+        <span style="font-family:var(--fu);font-size:11px;color:var(--text3)" id="dm-maxq"></span>
+      </div>
+      <div class="total-row">
+        <span style="font-family:var(--fu);font-size:12px;color:var(--text2)">รวมประเมิน:</span>
+        <span class="total-val" id="dm-total"></span>
+        <span class="total-dep" id="dm-dep"></span>
+      </div>
+      <button class="ccta" style="width:100%;padding:12px;font-size:13px;margin-bottom:7px"
+        onclick="openCM(null)">💬 สนใจเช่า — ติดต่อแอดมิน</button>
+      <div class="mcal" id="dm-cal"></div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA MODAL -->
+<div id="cm" class="modal" onclick="closeCM(event)">
+  <div class="mbox" style="max-width:420px">
+    <button class="mcl" onclick="closeCMBtn()">✕</button>
+    <div class="cmbox">
+      <div class="ctitle">💬 ติดต่อสอบถาม / สั่งจอง</div>
+      <div class="cprev" id="cm-prev"></div>
+      <button class="cta-line" id="cm-line">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63h2.386c.349 0 .63.285.63.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63.349 0 .631.285.631.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+        ติดต่อผ่าน LINE
+      </button>
+      <button class="cta-msg" id="cm-msg">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M12 0C5.374 0 0 4.975 0 11.111c0 3.498 1.744 6.614 4.469 8.652V24l4.088-2.242c1.092.3 2.246.464 3.443.464 6.626 0 12-4.974 12-11.111C24 4.975 18.626 0 12 0zm1.191 14.963l-3.055-3.26-5.963 3.26L10.732 8l3.131 3.259L19.752 8l-6.561 6.963z"/></svg>
+        ติดต่อผ่าน Messenger
+      </button>
+      <div class="chint">ไม่มีค่าธรรมเนียมจอง · แอดมินยืนยันภายใน 30 นาที</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// =============================================
+//  MOCK DATABASE
+// =============================================
+const CATEGORIES = {
+  male:      { name:'หุ่นโชว์ชาย',      icon:'🧍'  },
+  female:    { name:'หุ่นโชว์หญิง',     icon:'🧍‍♀️' },
+  kid:       { name:'หุ่นโชว์เด็ก',     icon:'🧒'  },
+  fabric:    { name:'หุ่นผ้า',          icon:'🪆'  },
+  accessory: { name:'โชว์สร้อย/หมวก',  icon:'💎'  },
+};
+
+const CAT_ATTRS = {
+  male:      [{k:'height',l:'ส่วนสูง'},{k:'pose',l:'ท่าทาง'},{k:'material',l:'วัสดุ'},{k:'color',l:'สีผิว'},{k:'joint',l:'ข้อต่อ'}],
+  female:    [{k:'height',l:'ส่วนสูง'},{k:'pose',l:'ท่าทาง'},{k:'material',l:'วัสดุ'},{k:'color',l:'สีผิว'},{k:'joint',l:'ข้อต่อ'}],
+  kid:       [{k:'height',l:'ส่วนสูง'},{k:'age',l:'ช่วงอายุ'},{k:'pose',l:'ท่าทาง'},{k:'material',l:'วัสดุ'}],
+  fabric:    [{k:'height',l:'ส่วนสูง'},{k:'size',l:'ไซส์'},{k:'fabric',l:'ประเภทผ้า'},{k:'color',l:'สี'}],
+  accessory: [{k:'type',l:'ประเภท'},{k:'material',l:'วัสดุ'},{k:'color',l:'สี'},{k:'stand',l:'ขาตั้ง'}],
+};
+
+let PRODUCTS = [
+  {id:1,cat:'male',   name:'หุ่นชายยืนตรง สีเนื้อ รุ่น A',      icon:'🧍',  pose:'stand',totalStock:4,priceDay:150,price3:380,price7:800, deposit:500,featured:true,
+   attrs:{height:'175 ซม.',pose:'ยืนตรง',material:'ไฟเบอร์กลาส',color:'สีเนื้อ',joint:'ขยับได้'},
+   bookings:[{s:3,e:5,qty:2,status:'confirmed',cname:'คุณสมชาย',cphone:'081-xxx-1234',src:'line'},
+             {s:15,e:18,qty:1,status:'pending',cname:'ร้านแฟชั่น X',cphone:'082-xxx-5678',src:'messenger'}]},
+  {id:2,cat:'female', name:'หุ่นหญิงโพสท่า สีขาว',               icon:'🧍‍♀️', pose:'pose', totalStock:3,priceDay:160,price3:400,price7:850, deposit:500,featured:false,
+   attrs:{height:'168 ซม.',pose:'โพสท่า',material:'พลาสติก ABS',color:'สีขาว',joint:'คงที่'},
+   bookings:[{s:1,e:8,qty:3,status:'confirmed',cname:'Studio Bloom',cphone:'083-xxx-9012',src:'line'}]},
+  {id:3,cat:'female', name:'หุ่นหญิงยืนตรง สีดำเงา',              icon:'🧍‍♀️', pose:'stand',totalStock:2,priceDay:180,price3:450,price7:950, deposit:600,featured:false,
+   attrs:{height:'170 ซม.',pose:'ยืนตรง',material:'ไฟเบอร์กลาส',color:'สีดำ',joint:'ขยับได้'},
+   bookings:[]},
+  {id:4,cat:'kid',    name:'หุ่นเด็กยืน อายุ 5–7 ปี',            icon:'🧒',  pose:'stand',totalStock:5,priceDay:100,price3:250,price7:550, deposit:300,featured:false,
+   attrs:{height:'115 ซม.',age:'5–7 ปี',pose:'ยืนตรง',material:'พลาสติก ABS'},
+   bookings:[{s:10,e:11,qty:2,status:'confirmed',cname:'อ.วิไล',cphone:'084-xxx-3456',src:'website'}]},
+  {id:5,cat:'kid',    name:'หุ่นเด็กนั่ง อายุ 2–4 ปี',           icon:'🧒',  pose:'sit',  totalStock:3,priceDay:90, price3:220,price7:480, deposit:300,featured:false,
+   attrs:{height:'65 ซม.',age:'2–4 ปี',pose:'นั่ง',material:'ไฟเบอร์กลาส'},
+   bookings:[]},
+  {id:6,cat:'fabric', name:'หุ่นผ้าทรงหญิง ไซส์ M เทาเข้ม',    icon:'🪆',  pose:'stand',totalStock:6,priceDay:80, price3:200,price7:420, deposit:200,featured:false,
+   attrs:{height:'160 ซม.',size:'M',fabric:'ผ้าถัก',color:'เทาเข้ม'},
+   bookings:[]},
+  {id:7,cat:'fabric', name:'หุ่นผ้าทรงชาย ไซส์ L สีดำ',         icon:'🪆',  pose:'stand',totalStock:4,priceDay:80, price3:200,price7:420, deposit:200,featured:false,
+   attrs:{height:'175 ซม.',size:'L',fabric:'ผ้าสแปนเด็กซ์',color:'ดำ'},
+   bookings:[{s:5,e:9,qty:4,status:'confirmed',cname:'ร้านโก้',cphone:'085-xxx-7890',src:'line'}]},
+  {id:8,cat:'accessory',name:'หัวโชว์สร้อยคอ ไฟเบอร์กลาส',      icon:'💎',  pose:'half', totalStock:8,priceDay:60, price3:150,price7:300, deposit:200,featured:false,
+   attrs:{type:'โชว์สร้อยคอ',material:'ไฟเบอร์กลาส',color:'สีขาว',stand:'มีขาตั้ง'},
+   bookings:[]},
+  {id:9,cat:'accessory',name:'หัวโชว์หมวก พร้อมขาตั้ง',          icon:'🎩',  pose:'half', totalStock:6,priceDay:50, price3:120,price7:250, deposit:150,featured:false,
+   attrs:{type:'โชว์หมวก',material:'โฟม+ผ้า',color:'สีเนื้อ',stand:'มีขาตั้ง'},
+   bookings:[]},
+  {id:10,cat:'male',  name:'หุ่นชายครึ่งตัว สีเงิน',              icon:'🧍',  pose:'half', totalStock:3,priceDay:120,price3:300,price7:630, deposit:400,featured:false,
+   attrs:{height:'80 ซม.',pose:'ครึ่งตัว',material:'พลาสติก ABS',color:'สีเงิน',joint:'ขยับได้'},
+   bookings:[{s:2,e:15,qty:3,status:'confirmed',cname:'เฮาส์ออฟสไตล์',cphone:'086-xxx-2345',src:'messenger'}]},
+  {id:11,cat:'male',  name:'หุ่นชายโพสท่า สีเงินเมทาลิก',        icon:'🧍',  pose:'pose', totalStock:2,priceDay:200,price3:490,price7:1050,deposit:700,featured:true,
+   attrs:{height:'178 ซม.',pose:'โพสท่า',material:'ไฟเบอร์กลาส',color:'สีเงิน',joint:'คงที่'},
+   bookings:[]},
+  {id:12,cat:'female',name:'หุ่นหญิงนั่ง สีเนื้อธรรมชาติ',        icon:'🧍‍♀️', pose:'sit',  totalStock:2,priceDay:170,price3:420,price7:900, deposit:600,featured:false,
+   attrs:{height:'120 ซม.',pose:'นั่ง',material:'ไฟเบอร์กลาส',color:'สีเนื้อ',joint:'ขยับได้'},
+   bookings:[{s:1,e:20,qty:2,status:'pending',cname:'ร้านเดอะลุค',cphone:'087-xxx-6789',src:'website'}]},
+];
+
+// =============================================
+//  STATE
+// =============================================
+const S = {
+  startDate:null, endDate:null, days:0,
+  cat:'all', pose:'all',
+  detailId:null, detailQty:1, detailPlan:'3',
+  ctaProductId:null,
+  nextId: 13,
+};
+
+// =============================================
+//  LOOKBOOK DATA & STATE
+// =============================================
+let POSTS = [
+  {
+    id:1, cat:'tips',
+    catLabel:'💡 เคล็ดลับการใช้งาน',
+    title:'5 เทคนิคจัดร้านให้ดูโปรด้วยหุ่นโชว์',
+    body:`การจัดวางหุ่นโชว์ไม่ใช่แค่เอาไปตั้งแล้วจบ แต่มีหลักจิตวิทยาที่ช่วยให้ลูกค้าหยุดมอง และตัดสินใจซื้อได้เร็วขึ้น\n\n1. ระดับสายตา — หัวหุ่นควรอยู่ที่ระดับสายตาลูกค้า ไม่สูงหรือต่ำเกินไป\n2. Grouping 3 ชิ้น — สมองคนชอบเลขคี่ ลอง Group หุ่น 3 ตัวในมุมเดียวกัน\n3. Color Story — แต่งชุดให้หุ่นด้วยโทนสีเดียวกัน ดูเป็น Collection ทันที\n4. แสง — ไฟส่องตรงตัวหุ่นช่วยเพิ่มมูลค่าสินค้าได้มากกว่าที่คิด\n5. มุมมองหลายระดับ — ผสมหุ่นยืน หุ่นนั่ง และ Display ชิ้นเล็กในชุดเดียว`,
+    tags:['#จัดร้าน','#หุ่นโชว์','#เทคนิคขายดี','#Visual Merchandising'],
+    images:['🧍','🛍️','✨'],
+    author:'ทีม Lookbook', date:'10 มิ.ย. 2568',
+    status:'published', socials:['facebook','line_voom'],
+    views:142, savedAt:'2568-06-10 09:30',
+    publishedTo:['Facebook','LINE Voom'],
+  },
+  {
+    id:2, cat:'lookbook',
+    catLabel:'✨ Lookbook',
+    title:'Collection Summer 2025: ลุควันหยุดสบายๆ',
+    body:`หน้าร้อนนี้ เราขอแนะนำ Collection ใหม่ที่เหมาะกับงานแฟชั่นทุกสไตล์ ตั้งแต่ Casual ชิลๆ ไปจนถึง Smart Casual สำหรับร้านเสื้อผ้า Pop-up Store หรืองาน Event ใดก็ตาม\n\nหุ่นโชว์หญิงสีขาวพรีเมียมของเรา มาพร้อมข้อต่อขยับได้ทุกท่า เหมาะสำหรับโชว์ชุดซัมเมอร์ที่ต้องการท่าทางเป็นธรรมชาติ`,
+    tags:['#Summer2025','#Lookbook','#หุ่นโชว์หญิง','#FashionDisplay'],
+    images:['🧍‍♀️','👗','🌸','☀️'],
+    author:'ทีม Lookbook', date:'8 มิ.ย. 2568',
+    status:'published', socials:['facebook','ig','line_voom'],
+    views:287, savedAt:'2568-06-08 14:20',
+    publishedTo:['Facebook','Instagram','LINE Voom'],
+  },
+  {
+    id:3, cat:'promo',
+    catLabel:'🎁 โปรโมชันพิเศษ',
+    title:'โปรเดือนนี้: เช่า 3 วัน จ่ายแค่ 2 วัน — หุ่นผ้าทุกรุ่น',
+    body:`พิเศษสำหรับเดือนมิถุนายน 2568 เท่านั้น!\n\nเช่าหุ่นผ้าทรงชาย/หญิง ทุกไซส์ ทุกสี — จ่ายค่าเช่า 2 วัน ได้ใช้ถึง 3 วัน\nโปรนี้ไม่มีขั้นต่ำ จองผ่าน LINE เลยได้เลย\n\nระยะเวลา: 1–30 มิ.ย. 2568 เท่านั้น\nติดต่อ: LINE @mannequin-rental`,
+    tags:['#โปรโมชัน','#หุ่นผ้า','#ลดราคา','#มิถุนายน2568'],
+    images:['🪆','🎁','💥'],
+    author:'ทีม Admin', date:'1 มิ.ย. 2568',
+    status:'published', socials:['facebook','line_voom','tiktok'],
+    views:503, savedAt:'2568-06-01 08:00',
+    publishedTo:['Facebook','LINE Voom','TikTok'],
+  },
+  {
+    id:4, cat:'howto',
+    catLabel:'📚 How-to Guide',
+    title:'วิธีเลือกหุ่นโชว์ให้เหมาะกับประเภทสินค้าของคุณ',
+    body:`คำถามที่ลูกค้าถามบ่อยที่สุดคือ "ควรเลือกหุ่นแบบไหนดี?" คำตอบขึ้นอยู่กับสินค้าที่จะโชว์\n\n• เสื้อผ้าแฟชั่น → หุ่นไฟเบอร์กลาส ข้อต่อขยับได้ ดูมีชีวิตชีวา\n• เสื้อยืด/แคชชวล → หุ่นผ้า ราคาประหยัด เคลื่อนย้ายง่าย\n• เครื่องประดับ → หัวโชว์สร้อยคอ พร้อมขาตั้ง ชูจุดเด่นได้ชัด\n• สินค้าเด็ก → หุ่นเด็ก ช่วงอายุตรงกับเสื้อผ้าที่โชว์`,
+    tags:['#HowTo','#เลือกหุ่นโชว์','#คู่มือ','#ManneqiuinGuide'],
+    images:['📚','🧍','💎','🧒'],
+    author:'ทีม Content', date:'25 พ.ค. 2568',
+    status:'draft', socials:[],
+    views:0, savedAt:'2568-05-25 16:45',
+    publishedTo:[],
+  },
+];
+
+const SOCIAL_ICONS = {
+  line_voom:'💬', facebook:'📘', tiktok:'🎵', ig:'📸',
+};
+const SOCIAL_LABELS = {
+  line_voom:'LINE Voom', facebook:'Facebook', tiktok:'TikTok', ig:'Instagram',
+};
+
+let lbFilterCat = 'all';
+let wpImages = [];
+let wpStep = 1;
+let wpSocials = [];
+let editingPostId = null;
+
+
+
+// =============================================
+//  INIT
+// =============================================
+(function(){
+  const today = new Date();
+  const s = today.toISOString().split('T')[0];
+  const e3 = new Date(today); e3.setDate(e3.getDate()+3);
+  document.getElementById('ds').value = s;
+  document.getElementById('de').value = e3.toISOString().split('T')[0];
+  document.getElementById('ds').min = s;
+  document.getElementById('de').min = s;
+  S.startDate = s; S.endDate = e3.toISOString().split('T')[0]; S.days = 3;
+  document.getElementById('dur').textContent = '3 วัน';
+  renderCatalog();
+  renderDynAttrs();
+  document.addEventListener('click', e => {
+    if(!document.getElementById('ts').contains(e.target))
+      document.getElementById('ts-panel').classList.remove('open');
+  });
+  document.addEventListener('keydown', e => {
+    if(e.key==='Escape'){closeDMBtn();closeCMBtn();}
+  });
+})();
+
+// =============================================
+//  STOCK LOGIC (mirrors schema.sql functions)
+//  Interval Overlap: booking.start < endDate AND booking.end > startDate
+// =============================================
+function calcStock(p){
+  if(!S.startDate||!S.endDate||S.days<=0) return {avail:p.totalStock,status:'unknown'};
+  const sDay = new Date(S.startDate).getDate();
+  const eDay = new Date(S.endDate).getDate();
+  let booked = 0;
+  for(const b of (p.bookings||[])){
+    if(b.status==='cancelled') continue;
+    if(b.s < eDay && b.e > sDay) booked += b.qty;
+  }
+  const avail = Math.max(0, p.totalStock - booked);
+  return {
+    avail,
+    status: avail===0 ? 'no' : avail<=2 ? 'warn' : 'ok'
+  };
+}
+
+// =============================================
+//  PRICING ENGINE
+// =============================================
+function calcPrice(p, plan, qty){
+  qty = qty||1;
+  const days = S.days||1;
+  if(!plan){
+    plan = days>=7 ? '7' : days>=3 ? '3' : 'day';
+  }
+  const unit = plan==='7' ? p.price7 : plan==='3' ? p.price3 : p.priceDay*days;
+  const sub   = unit * qty;
+  const dep   = p.deposit * qty;
+  const plans = { day:'รายวัน', '3':'แพ็ก 3 วัน', '7':'แพ็ก 7 วัน' };
+  return { plan, unit, sub, dep, grand:sub+dep, label:plans[plan]||'' };
+}
+
+// =============================================
+//  CATALOG RENDER
+// =============================================
+function renderCatalog(){
+  const el = document.getElementById('catalog');
+  const filtered = PRODUCTS.filter(p=>{
+    if(S.cat!=='all' && p.cat!==S.cat) return false;
+    if(S.pose!=='all' && p.pose!==S.pose) return false;
+    return true;
+  });
+  if(!filtered.length){
+    el.innerHTML='<div class="empty-state"><div class="ei">🔍</div><h3>ไม่พบสินค้า</h3><p>ลองเปลี่ยน Filter ดูนะครับ</p></div>';
+    return;
+  }
+  el.innerHTML = filtered.map(p=>{
+    const {avail,status} = calcStock(p);
+    const {unit,plan} = calcPrice(p);
+    const poseLabel = {stand:'ยืนตรง',pose:'โพสท่า',sit:'นั่ง',half:'ครึ่งตัว'}[p.pose]||p.pose;
+    const unavail = status==='no';
+    const bClass = {ok:'bok',warn:'bwarn',no:'bno',unknown:''}[status]||'';
+    const bText  = status==='ok'?'● ว่าง':status==='warn'?`● เหลือ ${avail} ชิ้น`:status==='no'?'● ไม่ว่าง':'● -';
+    const planLbl = {day:'วัน','3':'3วัน','7':'7วัน'}[plan]||'วัน';
+    return `
+    <article class="pcard${unavail?' unavail':''}" onclick="openDM(${p.id})" tabindex="0" role="button" aria-label="${p.name}">
+      <div class="cimg">
+        <div class="cimg-icon">${p.icon}</div>
+        <div class="cbadge ${bClass}">${bText}</div>
+        ${p.featured?'<div class="tag360">360° หมุนดูได้</div>':''}
+      </div>
+      <div class="cbody">
+        <div class="ccat">${CATEGORIES[p.cat]?.name||''}</div>
+        <div class="cname">${p.name}</div>
+        <div class="cattrs">
+          ${p.attrs?.height?`<span class="cattr">${p.attrs.height}</span>`:''}
+          <span class="cattr">${poseLabel}</span>
+          ${p.attrs?.material?`<span class="cattr">${p.attrs.material}</span>`:''}
+        </div>
+        ${status==='warn'?`<div class="cstock warn">⚠ เหลือ ${avail} ชิ้นสุดท้าย</div>`:''}
+        ${status==='no'?`<div class="cstock no">ถูกจองเต็มช่วงนี้แล้ว</div>`:''}
+      </div>
+      <div class="cfoot">
+        <div class="cprice">฿${unit.toLocaleString('th-TH')} <span>/${planLbl}</span></div>
+        ${unavail
+          ?`<button class="ccta-out" onclick="event.stopPropagation();openDM(${p.id})">ดูวันว่าง</button>`
+          :`<button class="ccta" onclick="event.stopPropagation();openCM(${p.id})">สนใจเช่า</button>`}
+      </div>
+    </article>`;
+  }).join('');
+}
+
+// =============================================
+//  DETAIL MODAL
+// =============================================
+function openDM(id){
+  const p = PRODUCTS.find(x=>x.id===id); if(!p) return;
+  S.detailId=id; S.detailQty=1;
+  S.detailPlan = S.days>=7?'7':S.days>=3?'3':'day';
+
+  const {avail,status} = calcStock(p);
+  const bClass={ok:'bok',warn:'bwarn',no:'bno',unknown:''}[status]||'';
+  const bText ={ok:'● ว่าง',warn:`● เหลือ ${avail} ชิ้น`,no:'● ไม่ว่าง',unknown:'●'}[status];
+
+  document.getElementById('dm-icon').textContent = p.icon;
+  document.getElementById('dm-badge').className  = `cbadge ${bClass}`;
+  document.getElementById('dm-badge').textContent = bText;
+  document.getElementById('dm-cat').textContent  = CATEGORIES[p.cat]?.name||'';
+  document.getElementById('dm-name').textContent = p.name;
+
+  // attrs grid
+  const attrsEl = document.getElementById('dm-attrs');
+  const attrDefs = CAT_ATTRS[p.cat]||[];
+  attrsEl.innerHTML = attrDefs.map(a=>`
+    <div class="ai">
+      <div class="ak">${a.l}</div>
+      <div class="av">${p.attrs?.[a.k]||'—'}</div>
+    </div>`).join('')
+    + `<div class="ai"><div class="ak">สต็อกคลัง</div><div class="av">${p.totalStock} ชิ้น</div></div>`;
+
+  renderDMPricing(p);
+  updDMTotal(p);
+  document.getElementById('dm-maxq').textContent = `สูงสุด ${avail||1} ชิ้น`;
+
+  // mini calendar (only when out of stock)
+  const calEl = document.getElementById('dm-cal');
+  if(status==='no'){
+    calEl.innerHTML = buildMiniCal(p);
+  } else { calEl.innerHTML=''; }
+
+  document.getElementById('dm').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function renderDMPricing(p){
+  const plans=[
+    {k:'day',l:'รายวัน',v:p.priceDay*(S.days||1),s:`฿${p.priceDay}/วัน`},
+    {k:'3',  l:'แพ็ก 3 วัน',v:p.price3,s:'3 วัน'},
+    {k:'7',  l:'แพ็ก 7 วัน',v:p.price7,s:'7 วัน'},
+  ];
+  document.getElementById('dm-pricing').innerHTML = plans.map(pl=>`
+    <div class="pc${S.detailPlan===pl.k?' sel':''}" onclick="selPlan('${pl.k}',${p.id})">
+      <div class="pl">${pl.l}</div>
+      <div class="pv">฿${pl.v.toLocaleString('th-TH')}</div>
+      <div class="ps">${pl.s}</div>
+    </div>`).join('');
+}
+
+function selPlan(plan,id){
+  S.detailPlan=plan;
+  const p=PRODUCTS.find(x=>x.id===id);
+  renderDMPricing(p); updDMTotal(p);
+}
+
+function updDMTotal(p){
+  const r = calcPrice(p, S.detailPlan, S.detailQty);
+  document.getElementById('dm-total').textContent = `฿${r.sub.toLocaleString('th-TH')}`;
+  document.getElementById('dm-dep').textContent   = ` + มัดจำ ฿${r.dep.toLocaleString('th-TH')}`;
+}
+
+function chgQty(d){
+  const p=PRODUCTS.find(x=>x.id===S.detailId);
+  const {avail}=calcStock(p);
+  S.detailQty=Math.max(1,Math.min(avail||1,S.detailQty+d));
+  document.getElementById('dm-qty').textContent=S.detailQty;
+  updDMTotal(p);
+}
+
+function buildMiniCal(p){
+  const today = new Date();
+  const yr=today.getFullYear(), mo=today.getMonth();
+  const firstDay=new Date(yr,mo,1).getDay();
+  const daysInMonth=new Date(yr,mo+1,0).getDate();
+  const monthName=today.toLocaleDateString('th-TH',{month:'long',year:'numeric'});
+  const dows=['อา','จ','อ','พ','พฤ','ศ','ส'];
+
+  let cells='';
+  for(let i=0;i<firstDay;i++) cells+=`<div class="mcd empty"></div>`;
+  for(let d=1;d<=daysInMonth;d++){
+    let booked=0;
+    for(const b of (p.bookings||[])){
+      if(b.status==='cancelled') continue;
+      if(d>=b.s && d<b.e) booked+=b.qty;
+    }
+    const avail=Math.max(0,p.totalStock-booked);
+    const cls=avail>0?'avail':'booked';
+    const isToday=d===today.getDate()?'today':'';
+    const click=avail>0?`onclick="pickCalDate(${yr},${mo+1},${d})"`:''
+    cells+=`<div class="mcd ${cls} ${isToday}" ${click}>${d}</div>`;
+  }
+
+  return `<div class="mcal-head">🔴 ช่วงนี้ถูกจองแล้ว — กดวันที่เป็นสีเขียวเพื่อเลือก</div>
+    <div style="font-family:var(--fu);font-size:11px;color:var(--text2);margin-bottom:6px">${monthName}</div>
+    <div class="mcal-grid">
+      ${dows.map(d=>`<div class="mcal-dow">${d}</div>`).join('')}
+      ${cells}
+    </div>
+    <div class="mcal-legend">
+      <span><span style="background:var(--ok-bg)"></span>ว่าง</span>
+      <span><span style="background:var(--no-bg)"></span>ถูกจอง</span>
+    </div>`;
+}
+
+function pickCalDate(yr,mo,d){
+  const s=`${yr}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+  const e=new Date(yr,mo-1,d+3);
+  const es=e.toISOString().split('T')[0];
+  document.getElementById('ds').value=s;
+  document.getElementById('de').value=es;
+  S.startDate=s; S.endDate=es; S.days=3;
+  document.getElementById('dur').textContent='3 วัน';
+  closeDMBtn();
+  showToast('เลือกวันที่แล้ว กด "ค้นหาสต็อก" เพื่ออัปเดต');
+}
+
+function closeDM(e){if(e.target===document.getElementById('dm'))closeDMBtn()}
+function closeDMBtn(){document.getElementById('dm').classList.remove('open');document.body.style.overflow='';}
+
+// =============================================
+//  CTA MODAL + SOCIAL LINK GENERATOR
+// =============================================
+function buildMsg(p,qty){
+  const fmt=d=>new Date(d).toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'});
+  const r=calcPrice(p,S.detailPlan,qty);
+  return [
+    `สนใจเช่าสินค้า 📦`,`──────────────────`,
+    `สินค้า  : ${p.name}`,
+    `หมวด   : ${CATEGORIES[p.cat]?.name}`,
+    `วันเช่า : ${fmt(S.startDate)} – ${fmt(S.endDate)} (${S.days} วัน)`,
+    `จำนวน  : ${qty} ชิ้น`,
+    `แพ็กเกจ: ${r.label}`,
+    `ราคา   : ฿${r.sub.toLocaleString('th-TH')}`,
+    `มัดจำ  : ฿${r.dep.toLocaleString('th-TH')}`,
+    `รวม    : ฿${r.grand.toLocaleString('th-TH')}`,
+    `──────────────────`,
+    `กรุณายืนยันวันว่างด้วยนะคะ/ครับ 🙏`,
+  ].join('\n');
+}
+
+function openCM(id){
+  const pid = id!==null ? id : S.detailId;
+  const p = PRODUCTS.find(x=>x.id===pid); if(!p) return;
+  S.ctaProductId=pid;
+  const qty=S.detailQty||1;
+
+  document.getElementById('dm').classList.remove('open');
+  const msg=buildMsg(p,qty);
+  document.getElementById('cm-prev').textContent=msg;
+
+  // Social links — replace YOUR_LINE_ID / YOUR_PAGE_ID with real values
+  const enc=encodeURIComponent(msg);
+  document.getElementById('cm-line').onclick=()=>window.open(`https://line.me/R/oaMessage/@YOUR_LINE_OA_ID/?${enc}`,'_blank');
+  document.getElementById('cm-msg').onclick=()=>window.open(`https://m.me/YOUR_FB_PAGE_ID?ref=${encodeURIComponent(`rental|${p.id}|${S.startDate}|${S.endDate}|qty${qty}`)}`,'_blank');
+
+  document.getElementById('cm').classList.add('open');
+  document.body.style.overflow='hidden';
+
+  // Theme effects
+  const t=document.documentElement.getAttribute('data-theme');
+  if(t==='colorful') spawnSparks();
+  if(t==='pastel')   spawnBalloons();
+  if(t==='anime')    spawnSpeech('!! ส่งข้อมูลแล้ว!');
+  if(t==='natural')  spawnLeaves();
+
+  // Save mock booking to state
+  addMockBooking(p,qty);
+}
+
+function addMockBooking(p,qty){
+  const sDay=new Date(S.startDate).getDate();
+  const eDay=new Date(S.endDate).getDate();
+  p.bookings = p.bookings||[];
+  p.bookings.push({s:sDay,e:eDay,qty,status:'pending',
+    cname:'ลูกค้าใหม่',cphone:'09x-xxx-xxxx',src:'website'});
+  renderCatalog();
+  renderAdminView();
+}
+
+function closeCM(e){if(e.target===document.getElementById('cm'))closeCMBtn()}
+function closeCMBtn(){document.getElementById('cm').classList.remove('open');document.body.style.overflow='';}
+
+// =============================================
+//  SEARCH WITH LOADING
+// =============================================
+function doSearch(){
+  const msgs={
+    anime:    ['!!ค้นหาสต็อก!!','กำลังประมวลผล!!','เกือบแล้ว!!'],
+    earth:    ['กำลังตรวจสอบคลังสินค้า...','ประมวลผลข้อมูล...','เกือบเสร็จแล้ว...'],
+    soft:     ['กำลังหาสินค้าให้นะคะ ♡','รอแป๊บนึงนะ...','ใกล้เสร็จแล้ว~'],
+    natural:  ['ตรวจสอบสต็อก...','กำลังประมวลผล...','เกือบแล้ว...'],
+    colorful: ['SEARCHING STOCK!','PROCESSING DATA!','ALMOST DONE!'],
+    pastel:   ['กำลังหาสินค้า 🌸','รอแป๊บนึง 🎈','เกือบเสร็จแล้ว ✨'],
+  };
+  const t=document.documentElement.getAttribute('data-theme')||'earth';
+  const ms=msgs[t]||msgs.earth;
+  const ov=document.getElementById('loading');
+  const bar=document.getElementById('lbar');
+  const lbl=document.getElementById('llabel');
+  ov.classList.add('show'); let w=0,mi=0;
+  lbl.textContent=ms[0];
+  const iv=setInterval(()=>{
+    w+=5+Math.random()*9;
+    bar.style.width=Math.min(w,95)+'%';
+    if(w>35&&mi<1){mi=1;lbl.textContent=ms[1];}
+    if(w>70&&mi<2){mi=2;lbl.textContent=ms[2];}
+    if(w>=95){
+      clearInterval(iv);bar.style.width='100%';
+      setTimeout(()=>{
+        ov.classList.remove('show');bar.style.width='0%';
+        renderCatalog();
+        triggerFX();
+        showToast('อัปเดตสต็อกแล้ว');
+      },280);
+    }
+  },55);
+}
+
+// =============================================
+//  FILTERS
+// =============================================
+function updDur(){
+  const s=document.getElementById('ds').value;
+  const e=document.getElementById('de').value;
+  if(s&&e){
+    const d=Math.ceil((new Date(e)-new Date(s))/86400000);
+    if(d>0){S.startDate=s;S.endDate=e;S.days=d;
+      document.getElementById('dur').textContent=d+' วัน';}
+    else document.getElementById('dur').textContent='⚠ วันที่ไม่ถูกต้อง';
+  }
+}
+function filterCat(c,btn){
+  S.cat=c;
+  document.querySelectorAll('.ctab').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderCatalog();
+}
+function filterPose(p,btn){
+  S.pose=p;
+  document.querySelectorAll('.fc').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderCatalog();
+}
+
+// =============================================
+//  VIEW SWITCHER
+// =============================================
+function showView(v){
+  document.getElementById('catalog-view').classList.toggle('active', v==='catalog');
+  document.getElementById('admin-view').classList.toggle('active', v==='admin');
+  document.getElementById('lookbook-view').classList.toggle('active', v==='lookbook');
+  document.getElementById('nav-lookbook').classList.toggle('on', v==='lookbook');
+  if(v==='admin') renderAdminView();
+  if(v==='lookbook') renderLookbook();
+  document.getElementById('bar').style.display = v==='catalog'?'flex':'none';
+  document.getElementById('fbar').style.display = v==='catalog'?'flex':'none';
+}
+
+// =============================================
+//  ADMIN PANEL
+// =============================================
+function renderAdminView(){
+  // Stats
+  const allBookings = PRODUCTS.flatMap(p=>(p.bookings||[]).map(b=>({...b,product:p})));
+  const pending   = allBookings.filter(b=>b.status==='pending').length;
+  const confirmed = allBookings.filter(b=>b.status==='confirmed').length;
+  const totalProducts = PRODUCTS.length;
+  const totalStock    = PRODUCTS.reduce((s,p)=>s+p.totalStock,0);
+
+  document.getElementById('adm-stats').innerHTML=[
+    {n:totalProducts,l:'สินค้าทั้งหมด'},
+    {n:totalStock,   l:'สต็อกรวม (ชิ้น)'},
+    {n:pending,      l:'รอยืนยัน'},
+    {n:confirmed,    l:'ยืนยันแล้ว'},
+  ].map(s=>`<div class="stat-card">
+    <div class="stat-n">${s.n}</div>
+    <div class="stat-l">${s.l}</div>
+  </div>`).join('');
+
+  // Booking table
+  const rows = allBookings.map((b,i)=>{
+    const stCls={pending:'st-pending',confirmed:'st-confirmed',cancelled:'st-cancelled'}[b.status]||'';
+    const stLbl={pending:'รอยืนยัน',confirmed:'ยืนยันแล้ว',cancelled:'ยกเลิก'}[b.status]||b.status;
+    const srcIcon={line:'💬',messenger:'💙',website:'🌐','walk-in':'🚶'}[b.src]||'📋';
+    return `<tr>
+      <td><strong>${b.product.name}</strong></td>
+      <td>${b.s} – ${b.e} (วันที่)</td>
+      <td>${b.e-b.s} วัน</td>
+      <td>${b.qty} ชิ้น</td>
+      <td>฿${calcPrice(b.product,'3',b.qty).sub.toLocaleString('th-TH')}</td>
+      <td>${b.cname||'—'}<br><small style="color:var(--text3)">${b.cphone||''}</small></td>
+      <td>${srcIcon} ${b.src||'—'}</td>
+      <td><span class="st-badge ${stCls}">${stLbl}</span></td>
+      <td style="display:flex;gap:4px;flex-wrap:wrap">
+        ${b.status==='pending'?`<button class="adm-btn confirm" onclick="updateBooking(${b.product.id},${i},'confirmed')">ยืนยัน</button>`:''}
+        ${b.status!=='cancelled'?`<button class="adm-btn cancel" onclick="updateBooking(${b.product.id},${i},'cancelled')">ยกเลิก</button>`:''}
+      </td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('adm-tbody').innerHTML = rows ||
+    `<tr><td colspan="9" style="text-align:center;color:var(--text3);padding:20px">ยังไม่มีการจอง</td></tr>`;
+
+  // ── Lookbook Log Section ──────────────────────────────────
+  const existing = document.getElementById('adm-lookbook-section');
+  if(existing) existing.remove();
+
+  const lbSection = document.createElement('div');
+  lbSection.id = 'adm-lookbook-section';
+  lbSection.className = 'card-section';
+  lbSection.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+      <div class="sec-title">📖 Lookbook — บทความทั้งหมด</div>
+      <button class="form-btn" onclick="openWriteModal(null)" style="font-size:12px;padding:6px 14px">+ เขียนบทความใหม่</button>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="log-table">
+        <thead>
+          <tr>
+            <th>หัวเรื่อง</th><th>หมวด</th><th>สถานะ</th>
+            <th>เผยแพร่ไปยัง</th><th>👁 Views</th>
+            <th>บันทึกเมื่อ</th><th>จัดการ</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${POSTS.length ? POSTS.map(p=>`
+            <tr>
+              <td><strong style="font-size:12px">${p.title}</strong></td>
+              <td style="white-space:nowrap">${p.catLabel}</td>
+              <td><span class="log-status ${p.status==='published'?'ls-pub':p.status==='draft'?'ls-draft':'ls-sched'}">
+                ${p.status==='published'?'เผยแพร่แล้ว':p.status==='draft'?'แบบร่าง':'กำหนดเวลา'}
+              </span></td>
+              <td style="font-size:11px;color:var(--text3)">
+                ${p.publishedTo&&p.publishedTo.length
+                  ? p.publishedTo.map(s=>{
+                      const k=Object.keys(SOCIAL_LABELS).find(k=>SOCIAL_LABELS[k]===s);
+                      return (SOCIAL_ICONS[k]||'🌐')+' '+s;
+                    }).join('<br>')
+                  : '—'}
+              </td>
+              <td style="text-align:center">${p.views.toLocaleString('th-TH')}</td>
+              <td style="white-space:nowrap;font-size:11px">${p.savedAt}</td>
+              <td style="white-space:nowrap">
+                <button class="adm-btn" onclick="openWriteModal(${p.id})" style="margin-right:4px">✏️ แก้ไข</button>
+                <button class="adm-btn cancel" onclick="deletePost(${p.id})">🗑 ลบ</button>
+              </td>
+            </tr>`).join('')
+          : `<tr><td colspan="7" style="text-align:center;color:var(--text3);padding:20px">ยังไม่มีบทความ — กด "+ เขียนบทความใหม่" เพื่อเริ่ม</td></tr>`}
+        </tbody>
+      </table>
+    </div>`;
+
+  document.getElementById('admin-view').appendChild(lbSection);
+}
+
+function updateBooking(productId, bookingIndex, newStatus){
+  const p = PRODUCTS.find(x=>x.id===productId);
+  const allB = PRODUCTS.flatMap((prod,pi)=>(prod.bookings||[]).map((b,bi)=>({b,prod,bi})));
+  const target = allB[bookingIndex];
+  if(target) target.b.status = newStatus;
+  renderAdminView();
+  renderCatalog();
+  showToast(newStatus==='confirmed' ? '✅ ยืนยันการจองแล้ว' : '❌ ยกเลิกการจองแล้ว');
+}
+
+// Dynamic attributes form
+const ATTR_FIELDS = {
+  male:      [{k:'height',l:'ส่วนสูง (ซม.)',t:'number'},{k:'pose',l:'ท่าทาง',t:'select',o:'ยืนตรง,โพสท่า,นั่ง,ครึ่งตัว'},{k:'material',l:'วัสดุ',t:'select',o:'ไฟเบอร์กลาส,พลาสติก ABS,โลหะ'},{k:'color',l:'สีผิว',t:'text'},{k:'joint',l:'ข้อต่อ',t:'select',o:'ขยับได้,คงที่'}],
+  female:    [{k:'height',l:'ส่วนสูง (ซม.)',t:'number'},{k:'pose',l:'ท่าทาง',t:'select',o:'ยืนตรง,โพสท่า,นั่ง,ครึ่งตัว'},{k:'material',l:'วัสดุ',t:'select',o:'ไฟเบอร์กลาส,พลาสติก ABS,โลหะ'},{k:'color',l:'สีผิว',t:'text'},{k:'joint',l:'ข้อต่อ',t:'select',o:'ขยับได้,คงที่'}],
+  kid:       [{k:'height',l:'ส่วนสูง (ซม.)',t:'number'},{k:'age',l:'ช่วงอายุ',t:'select',o:'1–2,3–4,5–6,7–8,9–10'},{k:'pose',l:'ท่าทาง',t:'select',o:'ยืนตรง,นั่ง,โพสท่า'},{k:'material',l:'วัสดุ',t:'select',o:'ไฟเบอร์กลาส,พลาสติก ABS'}],
+  fabric:    [{k:'height',l:'ส่วนสูง (ซม.)',t:'number'},{k:'size',l:'ไซส์',t:'select',o:'XS,S,M,L,XL,XXL'},{k:'fabric',l:'ประเภทผ้า',t:'text'},{k:'color',l:'สี',t:'text'}],
+  accessory: [{k:'type',l:'ประเภท',t:'select',o:'โชว์สร้อยคอ,โชว์หมวก,โชว์ต่างหู,โชว์แว่น'},{k:'material',l:'วัสดุ',t:'text'},{k:'color',l:'สี',t:'text'},{k:'stand',l:'ขาตั้ง',t:'select',o:'มีขาตั้ง,ไม่มีขาตั้ง'}],
+};
+function renderDynAttrs(){
+  const cat = document.getElementById('f-cat')?.value||'male';
+  const fields = ATTR_FIELDS[cat]||[];
+  document.getElementById('dyn-attrs').innerHTML = fields.map(f=>`
+    <div class="form-col" style="min-width:140px">
+      <label class="form-label">${f.l}</label>
+      ${f.t==='select'
+        ?`<select id="fa-${f.k}" class="form-inp">${f.o.split(',').map(o=>`<option>${o}</option>`).join('')}</select>`
+        :`<input type="${f.t==='number'?'number':'text'}" id="fa-${f.k}" class="form-inp" placeholder="${f.l}">`}
+    </div>`).join('');
+}
+
+function addProduct(){
+  const cat   = document.getElementById('f-cat').value;
+  const name  = document.getElementById('f-name').value.trim();
+  const stock = parseInt(document.getElementById('f-stock').value)||1;
+  const pd    = parseFloat(document.getElementById('f-pd').value)||0;
+  const p3    = parseFloat(document.getElementById('f-p3').value)||0;
+  const p7    = parseFloat(document.getElementById('f-p7').value)||0;
+  const dep   = parseFloat(document.getElementById('f-dep').value)||0;
+  if(!name){showToast('⚠ กรุณากรอกชื่อสินค้า');return;}
+  const fields = ATTR_FIELDS[cat]||[];
+  const attrs={};
+  fields.forEach(f=>{
+    const el=document.getElementById('fa-'+f.k);
+    if(el) attrs[f.k]=el.value;
+  });
+  const pose = attrs.pose ? (['ยืนตรง'].includes(attrs.pose)?'stand':['โพสท่า'].includes(attrs.pose)?'pose':['นั่ง'].includes(attrs.pose)?'sit':'half') : 'stand';
+  PRODUCTS.push({
+    id:S.nextId++, cat, name,
+    icon:CATEGORIES[cat]?.icon||'📦',
+    pose, totalStock:stock,
+    priceDay:pd, price3:p3, price7:p7, deposit:dep,
+    featured:false, attrs, bookings:[],
+  });
+  showToast('✅ เพิ่มสินค้าแล้ว: '+name);
+  clearForm(); renderCatalog(); renderAdminView();
+}
+
+function clearForm(){
+  ['f-name','f-stock','f-pd','f-p3','f-p7','f-dep'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.value=id==='f-stock'?'1':'';
+  });
+  renderDynAttrs();
+}
+
+// =============================================
+//  THEME SYSTEM
+// =============================================
+function setTheme(name,btn){
+  document.documentElement.setAttribute('data-theme',name);
+  document.querySelectorAll('.t-opt').forEach(b=>b.classList.remove('on'));
+  if(btn) btn.classList.add('on');
+  document.getElementById('ts-panel').classList.remove('open');
+}
+function toggleTS(){document.getElementById('ts-panel').classList.toggle('open')}
+
+// =============================================
+//  THEME EFFECTS (Micro-interactions)
+// =============================================
+function triggerFX(){
+  const t=document.documentElement.getAttribute('data-theme');
+  if(t==='natural')  spawnLeaves();
+  if(t==='colorful') spawnSparks();
+  if(t==='pastel')   spawnBalloons();
+  if(t==='anime')    spawnSpeech('!! อัปเดตสต็อกแล้ว!');
+}
+
+function spawnLeaves(){
+  for(let i=0;i<7;i++) setTimeout(()=>{
+    const el=document.createElement('div');
+    el.className='par leaf';
+    el.style.cssText=`left:${15+Math.random()*65}vw;top:${25+Math.random()*35}vh;animation-duration:${1.4+Math.random()}s;transform:rotate(${Math.random()*360}deg)`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),2200);
+  },i*100);
+}
+
+function spawnSparks(e){
+  const cols=['#E05500','#0055CC','#FFD600','#00AA44','#CC0088'];
+  const x=e?e.clientX:window.innerWidth/2;
+  const y=e?e.clientY:window.innerHeight/2;
+  for(let i=0;i<12;i++) setTimeout(()=>{
+    const el=document.createElement('div');
+    el.className='par spark';
+    const a=(i/12)*360,d=35+Math.random()*40;
+    el.style.cssText=`left:${x+Math.cos(a*Math.PI/180)*d}px;top:${y+Math.sin(a*Math.PI/180)*d}px;background:${cols[i%cols.length]};animation-duration:.5s`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),600);
+  },i*25);
+}
+
+function spawnBalloons(){
+  const em=['🎈','🌸','✨','🍭','💜'];
+  for(let i=0;i<4;i++) setTimeout(()=>{
+    const el=document.createElement('div');
+    el.className='balloon';
+    el.textContent=em[Math.floor(Math.random()*em.length)];
+    el.style.cssText=`left:${10+Math.random()*80}vw;animation-duration:${6+Math.random()*4}s;font-size:${18+Math.random()*16}px`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),11000);
+  },i*200);
+}
+
+function spawnSpeech(txt){
+  document.querySelector('.speech')?.remove();
+  const el=document.createElement('div');
+  el.className='speech'; el.textContent=txt;
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),3000);
+}
+
+// =============================================
+//  TOAST
+// =============================================
+function showToast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg; el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),2800);
+}
+
+// =============================================
+//  LOOKBOOK RENDER
+// =============================================
+function renderLookbook(){
+  // Update title based on theme
+  const theme = document.documentElement.getAttribute('data-theme');
+  const titles = {
+    anime:'Lookbook!!', earth:'Lookbook', soft:'Lookbook ♡',
+    natural:'Lookbook', colorful:'LOOKBOOK', pastel:'Lookbook 🌸',
+  };
+  document.getElementById('lb-title').textContent = titles[theme]||'Lookbook';
+
+  // Tags filter
+  const cats = [
+    {k:'all',l:'ทั้งหมด'},
+    {k:'tips',l:'💡 เคล็ดลับ'},
+    {k:'lookbook',l:'✨ Lookbook'},
+    {k:'promo',l:'🎁 โปรโมชัน'},
+    {k:'news',l:'📢 ข่าวสาร'},
+    {k:'howto',l:'📚 How-to'},
+  ];
+  document.getElementById('lb-tags').innerHTML = cats.map(c=>
+    `<button class="lb-tag${lbFilterCat===c.k?' on':''}" onclick="filterLb('${c.k}',this)">${c.l}</button>`
+  ).join('');
+
+  renderFeed();
+}
+
+function filterLb(cat, btn){
+  lbFilterCat = cat;
+  renderLookbook();
+}
+
+function renderFeed(){
+  const feed = document.getElementById('lb-feed');
+  const posts = POSTS.filter(p=>
+    (lbFilterCat==='all' || p.cat===lbFilterCat) && p.status==='published'
+  );
+
+  if(!posts.length){
+    feed.innerHTML=`<div class="empty-state" style="grid-column:1/-1"><div class="ei">📝</div><h3>ยังไม่มีบทความ</h3><p>เพิ่มบทความแรกจากหน้า Admin ได้เลยครับ</p></div>`;
+    return;
+  }
+
+  feed.innerHTML = posts.map(p => buildPostCard(p)).join('');
+}
+
+function buildPostCard(p){
+  const imgHtml = buildImgHtml(p.images);
+  const bodyTrunc = p.body.length > 180;
+  const bodyShort = bodyTrunc ? p.body.substring(0,180)+'...' : p.body;
+  const tagsHtml = (p.tags||[]).map(t=>`<span class="post-hashtag">${t.startsWith('#')?t:'#'+t}</span>`).join('');
+  const socialsHtml = (p.publishedTo||[]).map(s=>`<span style="font-size:11px;color:var(--text3);font-family:var(--fu)">${SOCIAL_ICONS[Object.keys(SOCIAL_LABELS).find(k=>SOCIAL_LABELS[k]===s)]||'🌐'} ${s}</span>`).join(' · ');
+
+  return `<article class="post-card" id="post-${p.id}">
+    <div class="post-author">
+      <div class="post-avatar">${p.author.charAt(0)}</div>
+      <div class="post-author-info">
+        <div class="post-author-name">${p.author}</div>
+        <div class="post-date">${p.date} · 👁 ${p.views.toLocaleString('th-TH')} ครั้ง${socialsHtml?' · '+socialsHtml:''}</div>
+      </div>
+      <span class="post-cat-badge">${p.catLabel}</span>
+    </div>
+    ${imgHtml}
+    <div class="post-body">
+      <div class="post-headline">${p.title}</div>
+      <div class="post-text" id="pt-${p.id}">${bodyShort.replace(/\n/g,'<br>')}</div>
+      ${bodyTrunc?`<button class="post-read-more" onclick="expandPost(${p.id},this)">อ่านต่อ ▾</button>`:''}
+      <div class="post-hashtags">${tagsHtml}</div>
+      <div class="post-actions">
+        <button class="post-action-btn share-line" onclick="sharePost(${p.id},'line')">💬 แชร์ LINE</button>
+        <button class="post-action-btn share-fb" onclick="sharePost(${p.id},'fb')">📘 แชร์ FB</button>
+        <div style="flex:1"></div>
+        <button class="post-action-btn" onclick="copyPostLink(${p.id})">🔗 คัดลอกลิงก์</button>
+      </div>
+    </div>
+  </article>`;
+}
+
+function buildImgHtml(images){
+  if(!images||!images.length) return '';
+  if(images.length===1){
+    return `<div class="post-images"><div class="post-img-placeholder">${images[0]}</div></div>`;
+  }
+  if(images.length===2){
+    return `<div class="post-images"><div class="post-img-grid-2">
+      ${images.slice(0,2).map(i=>`<div class="post-img-placeholder" style="font-size:48px">${i}</div>`).join('')}
+    </div></div>`;
+  }
+  const extra = images.length > 3 ? `<div class="post-img-count">+${images.length-3}</div>` : '';
+  return `<div class="post-images">
+    <div class="post-img-grid-3">
+      <div class="post-img-placeholder post-img-main" style="font-size:72px">${images[0]}</div>
+      <div class="post-img-sub">
+        ${images.slice(1,3).map(i=>`<div class="post-img-placeholder" style="font-size:36px">${i}</div>`).join('')}
+      </div>
+    </div>
+    ${extra}
+  </div>`;
+}
+
+function expandPost(id, btn){
+  const p = POSTS.find(x=>x.id===id);
+  document.getElementById('pt-'+id).innerHTML = p.body.replace(/\n/g,'<br>');
+  btn.remove();
+  // increment views
+  p.views++;
+}
+
+function sharePost(id, platform){
+  const p = POSTS.find(x=>x.id===id);
+  const msg = `${p.title}\n\n${p.body.substring(0,100)}...\n\nอ่านต่อ: https://yoursite.com/lookbook/${id}`;
+  const enc = encodeURIComponent(msg);
+  if(platform==='line') window.open(`https://social-plugins.line.me/lineit/share?url=${encodeURIComponent('https://yoursite.com/lookbook/'+id)}`,'_blank');
+  else window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent('https://yoursite.com/lookbook/'+id)}`,'_blank');
+  showToast('เปิดหน้าแชร์แล้ว');
+}
+
+function copyPostLink(id){
+  showToast('✅ คัดลอกลิงก์แล้ว: yoursite.com/lookbook/'+id);
+}
+
+// =============================================
+//  WRITE POST MODAL
+// =============================================
+function openWriteModal(postId){
+  editingPostId = postId||null;
+  wpStep=1; wpImages=[]; wpSocials=[];
+
+  if(editingPostId){
+    const p=POSTS.find(x=>x.id===editingPostId);
+    document.getElementById('write-modal-title').textContent='✏️ แก้ไขบทความ';
+    document.getElementById('wp-cat').value=p.cat;
+    document.getElementById('wp-title').value=p.title;
+    document.getElementById('wp-body').value=p.body;
+    document.getElementById('wp-tags').value=(p.tags||[]).join(' ');
+    wpImages=[...(p.images||[])];
+    wpSocials=[...(p.socials||[])];
+  } else {
+    document.getElementById('write-modal-title').textContent='✍️ เขียนบทความใหม่';
+    document.getElementById('wp-cat').value='tips';
+    document.getElementById('wp-title').value='';
+    document.getElementById('wp-body').value='';
+    document.getElementById('wp-tags').value='';
+  }
+
+  renderImgPreview();
+  setWriteStep(1);
+  document.getElementById('write-modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeWriteModal(e){
+  if(e.target===document.getElementById('write-modal')) closeWriteModalBtn();
+}
+function closeWriteModalBtn(){
+  document.getElementById('write-modal').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+function writeStep(n){
+  if(n===2){
+    const t=document.getElementById('wp-title').value.trim();
+    const b=document.getElementById('wp-body').value.trim();
+    if(!t||!b){showToast('⚠ กรุณากรอกหัวเรื่องและเนื้อหา');return;}
+  }
+  if(n===3){
+    const t=document.getElementById('wp-title').value.trim();
+    const b=document.getElementById('wp-body').value.trim();
+    document.getElementById('preview-headline').textContent=t;
+    document.getElementById('preview-excerpt').textContent=b;
+    renderSocialSelect();
+  }
+  setWriteStep(n);
+}
+
+function setWriteStep(n){
+  wpStep=n;
+  [1,2,3].forEach(i=>{
+    const el=document.getElementById('write-step-'+i);
+    const ws=document.getElementById('ws-'+i);
+    el.style.display = i===n?'flex':'none';
+    ws.className='step-item'+(i===n?' on':i<n?' done':'');
+  });
+}
+
+function addMockImage(){
+  const emojis=['🧍','🧍‍♀️','🪆','💎','🧒','✨','🎨','📸','👗'];
+  if(wpImages.length>=9){showToast('⚠ เพิ่มได้สูงสุด 9 รูป');return;}
+  wpImages.push(emojis[wpImages.length % emojis.length]);
+  renderImgPreview();
+}
+
+function renderImgPreview(){
+  const grid=document.getElementById('img-preview-grid');
+  grid.innerHTML=wpImages.map((img,i)=>`
+    <div class="img-preview-item" style="opacity:1;font-size:30px">
+      ${img}
+      <button class="rm-img" onclick="removeImg(${i})">✕</button>
+    </div>`).join('')
+    +(wpImages.length<9?`<div class="img-preview-item" onclick="addMockImage()" style="cursor:pointer">➕</div>`:'');
+}
+
+function removeImg(i){
+  wpImages.splice(i,1);
+  renderImgPreview();
+}
+
+function toggleSocial(el, platform){
+  el.classList.toggle('sel');
+  if(el.classList.contains('sel')){
+    if(!wpSocials.includes(platform)) wpSocials.push(platform);
+  } else {
+    wpSocials=wpSocials.filter(s=>s!==platform);
+  }
+}
+
+function renderSocialSelect(){
+  document.querySelectorAll('#social-select .social-opt').forEach(el=>{
+    const p=el.dataset.platform;
+    el.classList.toggle('sel', wpSocials.includes(p));
+  });
+}
+
+function publishPost(){
+  const cat   = document.getElementById('wp-cat').value;
+  const title = document.getElementById('wp-title').value.trim();
+  const body  = document.getElementById('wp-body').value.trim();
+  const tagsRaw = document.getElementById('wp-tags').value.trim();
+  const pubMode = document.querySelector('input[name="pub-web"]:checked').value;
+  if(!title||!body){showToast('⚠ กรุณากรอกข้อมูลให้ครบ');return;}
+
+  const catMap={tips:'💡 เคล็ดลับการใช้งาน',lookbook:'✨ Lookbook',promo:'🎁 โปรโมชันพิเศษ',news:'📢 ข่าวสารร้าน',howto:'📚 How-to Guide'};
+  const tags = tagsRaw.split(/[\s,]+/).filter(t=>t).map(t=>t.startsWith('#')?t:'#'+t);
+  const now = new Date().toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'});
+  const nowFull = new Date().toLocaleString('th-TH');
+  const publishedTo = wpSocials.map(s=>SOCIAL_LABELS[s]);
+  const status = pubMode==='draft'?'draft':'published';
+
+  const LOG_ENTRY = {
+    id: editingPostId||S.nextId++,
+    cat, catLabel:catMap[cat],
+    title, body, tags,
+    images:[...wpImages],
+    author:'Admin', date:now,
+    status, socials:[...wpSocials],
+    views:0, savedAt:nowFull,
+    publishedTo,
+  };
+
+  if(editingPostId){
+    const idx=POSTS.findIndex(p=>p.id===editingPostId);
+    POSTS[idx]={...POSTS[idx],...LOG_ENTRY,views:POSTS[idx].views};
+  } else {
+    POSTS.unshift(LOG_ENTRY);
+  }
+
+  // Auto-post simulation
+  const socialMsg = wpSocials.length>0
+    ? `\n📣 โพสต์ไปแล้ว: ${publishedTo.join(', ')}`:'';
+  const draftMsg = status==='draft'?'💾 บันทึกแบบร่างแล้ว':'✅ เผยแพร่บทความแล้ว';
+
+  closeWriteModalBtn();
+  renderAdminView();
+  if(document.getElementById('lookbook-view').classList.contains('active')) renderLookbook();
+  showToast(draftMsg+socialMsg);
+}
+function deletePost(id){
+  if(!confirm('ลบบทความนี้?')) return;
+  POSTS=POSTS.filter(p=>p.id!==id);
+  renderAdminView();
+  showToast('🗑 ลบบทความแล้ว');
+}
+
+
+// =============================================
+//  ADMIN AUTH
+// =============================================
+const ADMIN_PW = 'admin1234'; // TODO: replace with real auth in production
+let isAdminLoggedIn = false;
+let brandClickCount = 0;
+let brandClickTimer = null;
+
+// Secret access: click brand logo 5 times fast
+document.querySelector('.brand').addEventListener('click', function(){
+  brandClickCount++;
+  clearTimeout(brandClickTimer);
+  brandClickTimer = setTimeout(()=>{ brandClickCount=0; }, 2000);
+  if(brandClickCount >= 5){
+    brandClickCount=0;
+    if(isAdminLoggedIn) showView('admin');
+    else openLogin();
+  }
+});
+
+// Also: type "admin" URL hash — yoursite.com/#admin
+if(window.location.hash === '#admin'){
+  setTimeout(openLogin, 500);
+}
+
+function openLogin(){
+  document.getElementById('login-pw').value='';
+  document.getElementById('login-err').style.display='none';
+  document.getElementById('login-modal').classList.add('open');
+  setTimeout(()=>document.getElementById('login-pw').focus(), 200);
+}
+
+function closeLogin(){
+  document.getElementById('login-modal').classList.remove('open');
+}
+
+function doLogin(){
+  const pw = document.getElementById('login-pw').value;
+  if(pw === ADMIN_PW){
+    isAdminLoggedIn = true;
+    closeLogin();
+    document.getElementById('admin-bar').classList.add('show');
+    showView('admin');
+    showToast('✅ เข้าสู่ระบบ Admin แล้ว');
+    // Add bottom padding so content not hidden by admin bar
+    document.body.style.paddingBottom = '52px';
+  } else {
+    document.getElementById('login-err').style.display='block';
+    document.getElementById('login-pw').value='';
+    document.getElementById('login-pw').focus();
+  }
+}
+
+function adminLogout(){
+  isAdminLoggedIn = false;
+  document.getElementById('admin-bar').classList.remove('show');
+  document.body.style.paddingBottom = '0';
+  showView('catalog');
+  showToast('ออกจากระบบ Admin แล้ว');
+}
+
+// Guard: if not logged in, redirect to login
+const _origShowView = showView;
+showView = function(v){
+  if(v==='admin' && !isAdminLoggedIn){
+    openLogin();
+    return;
+  }
+  _origShowView(v);
+};
+
+</script>
+
+<!-- LOGIN MODAL -->
+<div id="login-modal">
+  <div id="login-box">
+    <div class="login-icon">🔐</div>
+    <div class="login-title">Admin Login</div>
+    <div class="login-sub">กรอกรหัสผ่านเพื่อเข้าสู่ระบบหลังบ้าน</div>
+    <input type="password" id="login-pw" class="login-inp"
+      placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
+    <div class="login-err" id="login-err">รหัสผ่านไม่ถูกต้อง</div>
+    <button class="login-btn" onclick="doLogin()">เข้าสู่ระบบ</button>
+    <button class="login-hint" style="background:none;border:none;cursor:pointer;color:var(--text3);font-family:var(--fu);font-size:11px" onclick="closeLogin()">ยกเลิก</button>
+    <div class="login-hint" style="margin-top:12px">Demo: รหัสผ่าน <strong>admin1234</strong></div>
+  </div>
+</div>
+
+<!-- ADMIN BAR (shown only when logged in) -->
+<div id="admin-bar">
+  <span>⚙ Admin Mode — กำลังแก้ไขเว็บ</span>
+  <div>
+    <button class="admin-bar-btn" onclick="showView('catalog')">🛍 หน้าร้าน</button>
+    <button class="admin-bar-btn" onclick="showView('lookbook')">📖 Lookbook</button>
+    <button class="admin-bar-btn" onclick="showView('admin')">📊 Dashboard</button>
+    <button class="admin-bar-btn danger" onclick="adminLogout()">ออกจากระบบ</button>
+  </div>
+</div>
+
+</body>
+</html>
+
