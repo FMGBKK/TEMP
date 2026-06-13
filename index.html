@@ -3,7 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>หุ่นโชว์เช่า — Rental Catalog Prototype v1</title>
+<title>หุ่นโชว์เช่า — Rental Catalog Prototype</title>
+  <!-- 1. โหลด Supabase library ก่อน -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+
+  <!-- 2. แล้วค่อยใส่ block นี้ต่อท้าย -->
+  <script>
+    const SUPABASE_URL = 'https://xdmbgaagovdymqjpehpz.supabase.co';
+    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhkbWJnYWFnb3ZkeW1xanBlaHB6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyNzEyODgsImV4cCI6MjA5Njg0NzI4OH0.7dkiJurO8HoF08220AQOAwQTID1OMlmmWXXuGnyd_FE';  // ← ใส่ anon key จริงของคุณ
+    const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  </script>
+
+   
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Nunito:wght@400;600;700;800&family=DM+Serif+Display:ital@0;1&family=Jost:wght@300;400;500;600&family=Bebas+Neue&family=DM+Sans:wght@400;500;600&family=Pacifico&family=Quicksand:wght@400;500;600&family=M+PLUS+Rounded+1c:wght@400;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
