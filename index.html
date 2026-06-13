@@ -3,18 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>หุ่นโชว์เช่า — Rental Catalog Prototype</title>
+<title>หุ่นโชว์เช่า — Rental Catalog Prototype v1</title>
   <!-- 1. โหลด Supabase library ก่อน -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
 
   <!-- 2. แล้วค่อยใส่ block นี้ต่อท้าย -->
   <script>
     const SUPABASE_URL = 'https://xdmbgaagovdymqjpehpz.supabase.co';
-    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhkbWJnYWFnb3ZkeW1xanBlaHB6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyNzEyODgsImV4cCI6MjA5Njg0NzI4OH0.7dkiJurO8HoF08220AQOAwQTID1OMlmmWXXuGnyd_FE';  // ← ใส่ anon key จริงของคุณ
+    const SUPABASE_KEY = 'eyJ....';  // ← ใส่ anon key จริงของคุณ
     const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   </script>
   
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Nunito:wght@400;600;700;800&family=DM+Serif+Display:ital@0;1&family=Jost:wght@300;400;500;600&family=Bebas+Neue&family=DM+Sans:wght@400;500;600&family=Pacifico&family=Quicksand:wght@400;500;600&family=M+PLUS+Rounded+1c:wght@400;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 /* =============================================
@@ -149,24 +149,42 @@ body{
    THEME SWITCHER
    ============================================= */
 #ts{
-  position:fixed;top:14px;right:14px;z-index:900;
+  position:relative;z-index:900;flex-shrink:0;
   display:flex;flex-direction:column;align-items:flex-end;gap:5px;
 }
 #ts-btn{
-  width:40px;height:40px;border-radius:50%;
+  width:36px;height:36px;border-radius:50%;
   background:var(--surface);border:1.5px solid var(--border);
   box-shadow:var(--shadow);cursor:pointer;
   display:flex;align-items:center;justify-content:center;
-  font-size:17px;transition:all .25s;color:var(--text);
+  font-size:16px;transition:all .25s;color:var(--text);
 }
 #ts-btn:hover{transform:rotate(25deg) scale(1.1)}
 #ts-panel{
   display:none;flex-direction:column;gap:3px;
+  position:absolute;top:44px;right:0;
   background:var(--surface);border:1px solid var(--border);
   border-radius:var(--rl);padding:7px;
-  box-shadow:var(--shadow-lg);
+  box-shadow:var(--shadow-lg);min-width:130px;
 }
 #ts-panel.open{display:flex}
+
+/* =============================================
+   LANGUAGE SWITCHER
+   ============================================= */
+#lang-switch{
+  display:flex;align-items:center;gap:2px;flex-shrink:0;
+  border:1.5px solid var(--border);border-radius:50px;
+  padding:2px;background:var(--surface);
+}
+.lang-opt{
+  border:none;background:transparent;cursor:pointer;
+  padding:5px 10px;border-radius:50px;
+  font-family:var(--fu);font-size:11px;font-weight:700;
+  color:var(--text3);transition:all .2s;letter-spacing:.03em;
+}
+.lang-opt.on{background:var(--primary);color:var(--cta-t)}
+.lang-opt:hover:not(.on){color:var(--text)}
 .t-opt{
   display:flex;align-items:center;gap:8px;
   padding:5px 10px;border-radius:var(--r);
@@ -873,6 +891,22 @@ textarea.write-inp{min-height:110px;resize:vertical;font-family:var(--fb);font-s
   .ag{grid-template-columns:1fr 1fr}
   .pg{grid-template-columns:1fr 1fr 1fr}
   #admin-view{padding:14px}
+  #nav{flex-wrap:wrap;height:auto;padding:10px 14px}
+  .cat-tabs{order:3;flex-basis:100%}
+  #lang-switch,#ts{order:2}
+}
+
+/* =============================================
+   SITE FOOTER
+   ============================================= */
+#site-footer{
+  padding:22px 22px 26px;text-align:center;
+  border-top:1px solid var(--border2);
+  background:var(--bg2);margin-top:0;
+}
+#footer-text{
+  font-family:var(--fu);font-size:12px;color:var(--text3);
+  letter-spacing:.04em;
 }
 
 /* =============================================
@@ -936,19 +970,6 @@ textarea.write-inp{min-height:110px;resize:vertical;font-family:var(--fb);font-s
 </head>
 <body>
 
-<!-- THEME SWITCHER -->
-<div id="ts">
-  <button id="ts-btn" onclick="toggleTS()" title="เปลี่ยนธีม">🎨</button>
-  <div id="ts-panel">
-    <button class="t-opt on" onclick="setTheme('earth',this)"><div class="t-sw" style="background:#6B4226"></div>Earth Tone</button>
-    <button class="t-opt" onclick="setTheme('anime',this)"><div class="t-sw" style="background:#FF2D6B"></div>Anime</button>
-    <button class="t-opt" onclick="setTheme('soft',this)"><div class="t-sw" style="background:#D9649A"></div>Soft</button>
-    <button class="t-opt" onclick="setTheme('natural',this)"><div class="t-sw" style="background:#3A6B35"></div>Natural</button>
-    <button class="t-opt" onclick="setTheme('colorful',this)"><div class="t-sw" style="background:#E05500"></div>Colorful</button>
-    <button class="t-opt" onclick="setTheme('pastel',this)"><div class="t-sw" style="background:#B060C8"></div>Pastel</button>
-  </div>
-</div>
-
 <!-- LOADING -->
 <div id="loading">
   <div class="llabel" id="llabel">กำลังค้นหาสต็อก...</div>
@@ -960,35 +981,54 @@ textarea.write-inp{min-height:110px;resize:vertical;font-family:var(--fb);font-s
 
 <!-- NAV -->
 <nav id="nav">
-  <div class="brand" onclick="showView('catalog')">หุ่นโชว์เช่า</div>
+  <div class="brand" onclick="showView('catalog')" data-i18n="brand">หุ่นโชว์เช่า</div>
   <div class="cat-tabs">
-    <button class="ctab on" onclick="filterCat('all',this)">ทั้งหมด</button>
-    <button class="ctab" onclick="filterCat('male',this)">หุ่นชาย</button>
-    <button class="ctab" onclick="filterCat('female',this)">หุ่นหญิง</button>
-    <button class="ctab" onclick="filterCat('kid',this)">หุ่นเด็ก</button>
-    <button class="ctab" onclick="filterCat('fabric',this)">หุ่นผ้า</button>
-    <button class="ctab" onclick="filterCat('accessory',this)">โชว์สร้อย/หมวก</button>
+    <button class="ctab on" onclick="filterCat('all',this)" data-i18n="cat.all">ทั้งหมด</button>
+    <button class="ctab" onclick="filterCat('male',this)" data-i18n="cat.male">หุ่นชาย</button>
+    <button class="ctab" onclick="filterCat('female',this)" data-i18n="cat.female">หุ่นหญิง</button>
+    <button class="ctab" onclick="filterCat('kid',this)" data-i18n="cat.kid">หุ่นเด็ก</button>
+    <button class="ctab" onclick="filterCat('fabric',this)" data-i18n="cat.fabric">หุ่นผ้า</button>
+    <button class="ctab" onclick="filterCat('accessory',this)" data-i18n="cat.accessory">โชว์สร้อย/หมวก</button>
   </div>
-  <button class="nav-action" id="nav-lookbook" onclick="showView('lookbook')">📖 Lookbook</button>
+  <button class="nav-action" id="nav-lookbook" onclick="showView('lookbook')" data-i18n="nav.lookbook">📖 Lookbook</button>
+
+  <!-- LANGUAGE SWITCHER -->
+  <div id="lang-switch">
+    <button class="lang-opt on" id="lang-th" onclick="setLang('th')">TH</button>
+    <button class="lang-opt" id="lang-en" onclick="setLang('en')">EN</button>
+  </div>
+
+  <!-- THEME SWITCHER -->
+  <div id="ts">
+    <button id="ts-btn" onclick="toggleTS()" title="เปลี่ยนธีม">🎨</button>
+    <div id="ts-panel">
+      <button class="t-opt on" onclick="setTheme('earth',this)"><div class="t-sw" style="background:#6B4226"></div>Earth Tone</button>
+      <button class="t-opt" onclick="setTheme('anime',this)"><div class="t-sw" style="background:#FF2D6B"></div>Anime</button>
+      <button class="t-opt" onclick="setTheme('soft',this)"><div class="t-sw" style="background:#D9649A"></div>Soft</button>
+      <button class="t-opt" onclick="setTheme('natural',this)"><div class="t-sw" style="background:#3A6B35"></div>Natural</button>
+      <button class="t-opt" onclick="setTheme('colorful',this)"><div class="t-sw" style="background:#E05500"></div>Colorful</button>
+      <button class="t-opt" onclick="setTheme('pastel',this)"><div class="t-sw" style="background:#B060C8"></div>Pastel</button>
+    </div>
+  </div>
 </nav>
 
 <!-- BOOKING BAR -->
 <div id="bar">
-  <div class="df"><label for="ds">📅 วันเริ่มเช่า</label><input type="date" id="ds" onchange="updDur()"></div>
+  <div class="df"><label for="ds" data-i18n="bar.start">📅 วันเริ่มเช่า</label><input type="date" id="ds" onchange="updDur()"></div>
   <div class="darrow">→</div>
-  <div class="df"><label for="de">📅 วันคืนสินค้า</label><input type="date" id="de" onchange="updDur()"></div>
-  <div class="dur" id="dur">เลือกวันที่</div>
-  <button id="sbtn" onclick="doSearch()">ค้นหาสต็อก</button>
+  <div class="df"><label for="de" data-i18n="bar.end">📅 วันคืนสินค้า</label><input type="date" id="de" onchange="updDur()"></div>
+  <div class="dur" id="dur" data-i18n="bar.selectDate">เลือกวันที่</div>
+  <button id="sbtn" onclick="doSearch()" data-i18n="bar.search">ค้นหาสต็อก</button>
 </div>
 
 <!-- FILTER BAR -->
 <div id="fbar">
-  <span class="fl">กรอง:</span>
-  <button class="fc on" onclick="filterPose('all',this)">ทุกท่าทาง</button>
-  <button class="fc" onclick="filterPose('stand',this)">ยืนตรง</button>
-  <button class="fc" onclick="filterPose('pose',this)">โพสท่า</button>
-  <button class="fc" onclick="filterPose('sit',this)">นั่ง</button>
-  <button class="fc" onclick="filterPose('half',this)">ครึ่งตัว</button>
+  <span class="fl" data-i18n="fbar.label">กรอง:</span>
+  <button class="fc on" onclick="filterPose('all',this)" data-i18n="pose.all">ทุกท่าทาง</button>
+  <button class="fc" onclick="filterPose('stand',this)" data-i18n="pose.stand">ยืนตรง</button>
+  <button class="fc" onclick="filterPose('pose',this)" data-i18n="pose.pose">โพสท่า</button>
+  <button class="fc" onclick="filterPose('sit',this)" data-i18n="pose.sit">นั่ง</button>
+  <button class="fc" onclick="filterPose('half',this)" data-i18n="pose.half">ครึ่งตัว</button>
 </div>
 
 <!-- CATALOG VIEW -->
@@ -1070,13 +1110,29 @@ textarea.write-inp{min-height:110px;resize:vertical;font-family:var(--fb);font-s
       <button class="form-btn-sec" onclick="clearForm()">ล้างฟอร์ม</button>
     </div>
   </div>
+
+  <!-- Site Settings: Footer -->
+  <div class="card-section">
+    <div class="sec-title" style="margin-bottom:14px">⚙️ ตั้งค่าเว็บไซต์ — ข้อความท้ายหน้า (Footer)</div>
+    <div class="form-row">
+      <div class="form-col">
+        <label class="form-label">Footer — ภาษาไทย</label>
+        <input type="text" id="f-footer-th" class="form-inp" placeholder="© Na Rak — สงวนลิขสิทธิ์">
+      </div>
+      <div class="form-col">
+        <label class="form-label">Footer — English</label>
+        <input type="text" id="f-footer-en" class="form-inp" placeholder="© Na Rak — All rights reserved">
+      </div>
+    </div>
+    <button class="form-btn" onclick="saveFooterSettings()">💾 บันทึก Footer</button>
+  </div>
 </div>
 
 <!-- LOOKBOOK VIEW -->
 <div id="lookbook-view" class="view">
   <div class="lb-header">
     <div class="lb-title" id="lb-title">Lookbook</div>
-    <div class="lb-desc">เคล็ดลับการจัดแสดงสินค้า · แรงบันดาลใจ · โปรโมชันพิเศษ</div>
+    <div class="lb-desc" data-i18n="lb.desc">เคล็ดลับการจัดแสดงสินค้า · แรงบันดาลใจ · โปรโมชันพิเศษ</div>
     <div class="lb-tags" id="lb-tags"></div>
   </div>
   <hr class="lb-divider">
@@ -1205,10 +1261,10 @@ textarea.write-inp{min-height:110px;resize:vertical;font-family:var(--fb);font-s
       <div class="dcat" id="dm-cat"></div>
       <div class="dname" id="dm-name"></div>
       <div class="ag" id="dm-attrs"></div>
-      <div class="sec-title">ราคาเช่า</div>
+      <div class="sec-title" data-i18n="dm.priceTitle">ราคาเช่า</div>
       <div class="pg" id="dm-pricing"></div>
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">
-        <span style="font-family:var(--fu);font-size:12px;color:var(--text2)">จำนวน:</span>
+        <span style="font-family:var(--fu);font-size:12px;color:var(--text2)" data-i18n="dm.qty">จำนวน:</span>
         <div class="qctrl">
           <button class="qb" onclick="chgQty(-1)">−</button>
           <div class="qn" id="dm-qty">1</div>
@@ -1217,12 +1273,12 @@ textarea.write-inp{min-height:110px;resize:vertical;font-family:var(--fb);font-s
         <span style="font-family:var(--fu);font-size:11px;color:var(--text3)" id="dm-maxq"></span>
       </div>
       <div class="total-row">
-        <span style="font-family:var(--fu);font-size:12px;color:var(--text2)">รวมประเมิน:</span>
+        <span style="font-family:var(--fu);font-size:12px;color:var(--text2)" data-i18n="dm.total">รวมประเมิน:</span>
         <span class="total-val" id="dm-total"></span>
         <span class="total-dep" id="dm-dep"></span>
       </div>
       <button class="ccta" style="width:100%;padding:12px;font-size:13px;margin-bottom:7px"
-        onclick="openCM(null)">💬 สนใจเช่า — ติดต่อแอดมิน</button>
+        onclick="openCM(null)" data-i18n="dm.cta">💬 สนใจเช่า — ติดต่อแอดมิน</button>
       <div class="mcal" id="dm-cal"></div>
     </div>
   </div>
@@ -1233,25 +1289,157 @@ textarea.write-inp{min-height:110px;resize:vertical;font-family:var(--fb);font-s
   <div class="mbox" style="max-width:420px">
     <button class="mcl" onclick="closeCMBtn()">✕</button>
     <div class="cmbox">
-      <div class="ctitle">💬 ติดต่อสอบถาม / สั่งจอง</div>
+      <div class="ctitle" data-i18n="cm.title">💬 ติดต่อสอบถาม / สั่งจอง</div>
       <div class="cprev" id="cm-prev"></div>
       <button class="cta-line" id="cm-line">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63h2.386c.349 0 .63.285.63.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63.349 0 .631.285.631.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
-        ติดต่อผ่าน LINE
+        <span data-i18n="cm.line">ติดต่อผ่าน LINE</span>
       </button>
       <button class="cta-msg" id="cm-msg">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M12 0C5.374 0 0 4.975 0 11.111c0 3.498 1.744 6.614 4.469 8.652V24l4.088-2.242c1.092.3 2.246.464 3.443.464 6.626 0 12-4.974 12-11.111C24 4.975 18.626 0 12 0zm1.191 14.963l-3.055-3.26-5.963 3.26L10.732 8l3.131 3.259L19.752 8l-6.561 6.963z"/></svg>
-        ติดต่อผ่าน Messenger
+        <span data-i18n="cm.messenger">ติดต่อผ่าน Messenger</span>
       </button>
-      <div class="chint">ไม่มีค่าธรรมเนียมจอง · แอดมินยืนยันภายใน 30 นาที</div>
+      <div class="chint" data-i18n="cm.hint">ไม่มีค่าธรรมเนียมจอง · แอดมินยืนยันภายใน 30 นาที</div>
     </div>
   </div>
 </div>
 
 <script>
 // =============================================
-//  MOCK DATABASE
+//  I18N — TH / EN
 // =============================================
+const I18N = {
+  th: {
+    'brand':'หุ่นโชว์เช่า',
+    'nav.lookbook':'📖 Lookbook',
+    'cat.all':'ทั้งหมด','cat.male':'หุ่นชาย','cat.female':'หุ่นหญิง',
+    'cat.kid':'หุ่นเด็ก','cat.fabric':'หุ่นผ้า','cat.accessory':'โชว์สร้อย/หมวก',
+    'bar.start':'📅 วันเริ่มเช่า','bar.end':'📅 วันคืนสินค้า',
+    'bar.selectDate':'เลือกวันที่','bar.search':'ค้นหาสต็อก',
+    'bar.invalidDate':'⚠ วันที่ไม่ถูกต้อง','bar.days':'วัน',
+    'fbar.label':'กรอง:',
+    'pose.all':'ทุกท่าทาง','pose.stand':'ยืนตรง','pose.pose':'โพสท่า',
+    'pose.sit':'นั่ง','pose.half':'ครึ่งตัว',
+    'catalog.empty.title':'ไม่พบสินค้า','catalog.empty.desc':'ลองเปลี่ยน Filter ดูนะครับ',
+    'stock.ok':'● ว่าง','stock.warn':'● เหลือ {n} ชิ้น','stock.no':'● ไม่ว่าง','stock.unknown':'● -',
+    'stock.lowFoot':'⚠ เหลือ {n} ชิ้นสุดท้าย','stock.fullFoot':'ถูกจองเต็มช่วงนี้แล้ว',
+    'cta.rent':'สนใจเช่า','cta.checkDates':'ดูวันว่าง','tag.360':'360° หมุนดูได้',
+    'plan.day':'รายวัน','plan.3':'แพ็ก 3 วัน','plan.7':'แพ็ก 7 วัน',
+    'unit.day':'วัน','unit.3':'3วัน','unit.7':'7วัน','unit.perDay':'/วัน',
+    'dm.priceTitle':'ราคาเช่า','dm.qty':'จำนวน:','dm.total':'รวมประเมิน:',
+    'dm.maxQty':'สูงสุด {n} ชิ้น','dm.stockTotal':'สต็อกคลัง','dm.stockUnit':'{n} ชิ้น',
+    'dm.cta':'💬 สนใจเช่า — ติดต่อแอดมิน',
+    'dm.deposit':' + มัดจำ ฿{n}',
+    'cm.title':'💬 ติดต่อสอบถาม / สั่งจอง',
+    'cm.line':'ติดต่อผ่าน LINE','cm.messenger':'ติดต่อผ่าน Messenger',
+    'cm.hint':'ไม่มีค่าธรรมเนียมจอง · แอดมินยืนยันภายใน 30 นาที',
+    'lb.desc':'เคล็ดลับการจัดแสดงสินค้า · แรงบันดาลใจ · โปรโมชันพิเศษ',
+    'lb.tag.all':'ทั้งหมด','lb.tag.tips':'💡 เคล็ดลับ','lb.tag.lookbook':'✨ Lookbook',
+    'lb.tag.promo':'🎁 โปรโมชัน','lb.tag.news':'📢 ข่าวสาร','lb.tag.howto':'📚 How-to',
+    'lb.empty.title':'ยังไม่มีบทความ','lb.empty.desc':'เพิ่มบทความแรกจากหน้า Admin ได้เลยครับ',
+    'login.sub':'กรอกรหัสผ่านเพื่อเข้าสู่ระบบหลังบ้าน','login.err':'รหัสผ่านไม่ถูกต้อง',
+    'login.submit':'เข้าสู่ระบบ','login.cancel':'ยกเลิก','login.hint':'รหัสผ่าน',
+    'adminbar.mode':'⚙ Admin Mode — กำลังแก้ไขเว็บ','adminbar.shop':'🛍 หน้าร้าน',
+    'adminbar.dashboard':'📊 Dashboard','adminbar.logout':'ออกจากระบบ',
+    'footer.default':'© Na Rak — สงวนลิขสิทธิ์',
+  },
+  en: {
+    'brand':'Mannequin Rental',
+    'nav.lookbook':'📖 Lookbook',
+    'cat.all':'All','cat.male':'Male','cat.female':'Female',
+    'cat.kid':'Kids','cat.fabric':'Fabric','cat.accessory':'Accessory',
+    'bar.start':'📅 Rental Start','bar.end':'📅 Return Date',
+    'bar.selectDate':'Select dates','bar.search':'Check Stock',
+    'bar.invalidDate':'⚠ Invalid dates','bar.days':'days',
+    'fbar.label':'Filter:',
+    'pose.all':'All Poses','pose.stand':'Standing','pose.pose':'Posing',
+    'pose.sit':'Sitting','pose.half':'Half-body',
+    'catalog.empty.title':'No products found','catalog.empty.desc':'Try changing the filter.',
+    'stock.ok':'● Available','stock.warn':'● {n} left','stock.no':'● Unavailable','stock.unknown':'● -',
+    'stock.lowFoot':'⚠ Only {n} left','stock.fullFoot':'Fully booked for these dates',
+    'cta.rent':'Inquire to Rent','cta.checkDates':'Check Dates','tag.360':'360° View',
+    'plan.day':'Daily','plan.3':'3-Day Package','plan.7':'7-Day Package',
+    'unit.day':'day','unit.3':'3 days','unit.7':'7 days','unit.perDay':'/day',
+    'dm.priceTitle':'Rental Price','dm.qty':'Quantity:','dm.total':'Estimated Total:',
+    'dm.maxQty':'Max {n} pcs','dm.stockTotal':'Total Stock','dm.stockUnit':'{n} pcs',
+    'dm.cta':'💬 Inquire to Rent — Contact Admin',
+    'dm.deposit':' + Deposit ฿{n}',
+    'cm.title':'💬 Contact / Make a Booking',
+    'cm.line':'Contact via LINE','cm.messenger':'Contact via Messenger',
+    'cm.hint':'No booking fee · Admin confirms within 30 min',
+    'lb.desc':'Display tips · Inspiration · Special promotions',
+    'lb.tag.all':'All','lb.tag.tips':'💡 Tips','lb.tag.lookbook':'✨ Lookbook',
+    'lb.tag.promo':'🎁 Promo','lb.tag.news':'📢 News','lb.tag.howto':'📚 How-to',
+    'lb.empty.title':'No posts yet','lb.empty.desc':'Add your first post from the Admin page.',
+    'login.sub':'Enter password to access the admin panel','login.err':'Incorrect password',
+    'login.submit':'Log In','login.cancel':'Cancel','login.hint':'Password',
+    'adminbar.mode':'⚙ Admin Mode — editing site','adminbar.shop':'🛍 Storefront',
+    'adminbar.dashboard':'📊 Dashboard','adminbar.logout':'Log Out',
+    'footer.default':'© Na Rak — All rights reserved',
+  },
+};
+
+let currentLang = (function(){
+  try{ return localStorage.getItem('site_lang') || 'th'; }catch(e){ return 'th'; }
+})();
+
+// t(key, vars) — translate a key for the current language, with {placeholder} substitution
+function t(key, vars){
+  let str = (I18N[currentLang] && I18N[currentLang][key]) || (I18N.th[key]) || key;
+  if(vars) for(const k in vars) str = str.replace('{'+k+'}', vars[k]);
+  return str;
+}
+
+// =============================================
+//  SITE SETTINGS (Footer, editable from Admin)
+// =============================================
+let SETTINGS = (function(){
+  let saved = null;
+  try{ saved = JSON.parse(localStorage.getItem('site_settings')); }catch(e){}
+  return Object.assign({
+    footer_th: '© Na Rak — สงวนลิขสิทธิ์',
+    footer_en: '© Na Rak — All rights reserved',
+  }, saved || {});
+})();
+
+function renderFooter(){
+  const el = document.getElementById('footer-text');
+  if(!el) return;
+  el.textContent = SETTINGS['footer_'+currentLang] || t('footer.default');
+}
+
+function saveSettings(){
+  try{ localStorage.setItem('site_settings', JSON.stringify(SETTINGS)); }catch(e){}
+}
+
+// Apply current language: static [data-i18n] elements + re-render dynamic views
+function applyLang(){
+  document.documentElement.lang = currentLang;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    el.textContent = t(el.getAttribute('data-i18n'));
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{
+    el.placeholder = t(el.getAttribute('data-i18n-ph'));
+  });
+  document.getElementById('lang-th').classList.toggle('on', currentLang==='th');
+  document.getElementById('lang-en').classList.toggle('on', currentLang==='en');
+
+  // Booking bar duration text
+  if(S.days>0) document.getElementById('dur').textContent = S.days + ' ' + t('bar.days');
+
+  renderFooter();
+  if(document.getElementById('catalog-view').classList.contains('active')) renderCatalog();
+  if(document.getElementById('lookbook-view').classList.contains('active')) renderLookbook();
+  if(document.getElementById('admin-view').classList.contains('active')) renderAdminView();
+  if(document.getElementById('dm').classList.contains('open') && S.detailId) openDM(S.detailId);
+}
+
+function setLang(lang){
+  currentLang = lang;
+  try{ localStorage.setItem('site_lang', lang); }catch(e){}
+  applyLang();
+}
+
 const CATEGORIES = {
   male:      { name:'หุ่นโชว์ชาย',      icon:'🧍'  },
   female:    { name:'หุ่นโชว์หญิง',     icon:'🧍‍♀️' },
@@ -1266,6 +1454,15 @@ const CAT_ATTRS = {
   kid:       [{k:'height',l:'ส่วนสูง'},{k:'age',l:'ช่วงอายุ'},{k:'pose',l:'ท่าทาง'},{k:'material',l:'วัสดุ'}],
   fabric:    [{k:'height',l:'ส่วนสูง'},{k:'size',l:'ไซส์'},{k:'fabric',l:'ประเภทผ้า'},{k:'color',l:'สี'}],
   accessory: [{k:'type',l:'ประเภท'},{k:'material',l:'วัสดุ'},{k:'color',l:'สี'},{k:'stand',l:'ขาตั้ง'}],
+};
+
+// Dynamic attributes form (used by Admin "add product")
+const ATTR_FIELDS = {
+  male:      [{k:'height',l:'ส่วนสูง (ซม.)',t:'number'},{k:'pose',l:'ท่าทาง',t:'select',o:'ยืนตรง,โพสท่า,นั่ง,ครึ่งตัว'},{k:'material',l:'วัสดุ',t:'select',o:'ไฟเบอร์กลาส,พลาสติก ABS,โลหะ'},{k:'color',l:'สีผิว',t:'text'},{k:'joint',l:'ข้อต่อ',t:'select',o:'ขยับได้,คงที่'}],
+  female:    [{k:'height',l:'ส่วนสูง (ซม.)',t:'number'},{k:'pose',l:'ท่าทาง',t:'select',o:'ยืนตรง,โพสท่า,นั่ง,ครึ่งตัว'},{k:'material',l:'วัสดุ',t:'select',o:'ไฟเบอร์กลาส,พลาสติก ABS,โลหะ'},{k:'color',l:'สีผิว',t:'text'},{k:'joint',l:'ข้อต่อ',t:'select',o:'ขยับได้,คงที่'}],
+  kid:       [{k:'height',l:'ส่วนสูง (ซม.)',t:'number'},{k:'age',l:'ช่วงอายุ',t:'select',o:'1–2,3–4,5–6,7–8,9–10'},{k:'pose',l:'ท่าทาง',t:'select',o:'ยืนตรง,นั่ง,โพสท่า'},{k:'material',l:'วัสดุ',t:'select',o:'ไฟเบอร์กลาส,พลาสติก ABS'}],
+  fabric:    [{k:'height',l:'ส่วนสูง (ซม.)',t:'number'},{k:'size',l:'ไซส์',t:'select',o:'XS,S,M,L,XL,XXL'},{k:'fabric',l:'ประเภทผ้า',t:'text'},{k:'color',l:'สี',t:'text'}],
+  accessory: [{k:'type',l:'ประเภท',t:'select',o:'โชว์สร้อยคอ,โชว์หมวก,โชว์ต่างหู,โชว์แว่น'},{k:'material',l:'วัสดุ',t:'text'},{k:'color',l:'สี',t:'text'},{k:'stand',l:'ขาตั้ง',t:'select',o:'มีขาตั้ง,ไม่มีขาตั้ง'}],
 };
 
 let PRODUCTS = [
@@ -1400,9 +1597,10 @@ let editingPostId = null;
   document.getElementById('ds').min = s;
   document.getElementById('de').min = s;
   S.startDate = s; S.endDate = e3.toISOString().split('T')[0]; S.days = 3;
-  document.getElementById('dur').textContent = '3 วัน';
+  document.getElementById('dur').textContent = '3 ' + t('bar.days');
   renderCatalog();
   renderDynAttrs();
+  applyLang();
   document.addEventListener('click', e => {
     if(!document.getElementById('ts').contains(e.target))
       document.getElementById('ts-panel').classList.remove('open');
@@ -1444,7 +1642,7 @@ function calcPrice(p, plan, qty){
   const unit = plan==='7' ? p.price7 : plan==='3' ? p.price3 : p.priceDay*days;
   const sub   = unit * qty;
   const dep   = p.deposit * qty;
-  const plans = { day:'รายวัน', '3':'แพ็ก 3 วัน', '7':'แพ็ก 7 วัน' };
+  const plans = { day:t('plan.day'), '3':t('plan.3'), '7':t('plan.7') };
   return { plan, unit, sub, dep, grand:sub+dep, label:plans[plan]||'' };
 }
 
@@ -1459,23 +1657,23 @@ function renderCatalog(){
     return true;
   });
   if(!filtered.length){
-    el.innerHTML='<div class="empty-state"><div class="ei">🔍</div><h3>ไม่พบสินค้า</h3><p>ลองเปลี่ยน Filter ดูนะครับ</p></div>';
+    el.innerHTML=`<div class="empty-state"><div class="ei">🔍</div><h3>${t('catalog.empty.title')}</h3><p>${t('catalog.empty.desc')}</p></div>`;
     return;
   }
   el.innerHTML = filtered.map(p=>{
     const {avail,status} = calcStock(p);
     const {unit,plan} = calcPrice(p);
-    const poseLabel = {stand:'ยืนตรง',pose:'โพสท่า',sit:'นั่ง',half:'ครึ่งตัว'}[p.pose]||p.pose;
+    const poseLabel = {stand:t('pose.stand'),pose:t('pose.pose'),sit:t('pose.sit'),half:t('pose.half')}[p.pose]||p.pose;
     const unavail = status==='no';
     const bClass = {ok:'bok',warn:'bwarn',no:'bno',unknown:''}[status]||'';
-    const bText  = status==='ok'?'● ว่าง':status==='warn'?`● เหลือ ${avail} ชิ้น`:status==='no'?'● ไม่ว่าง':'● -';
-    const planLbl = {day:'วัน','3':'3วัน','7':'7วัน'}[plan]||'วัน';
+    const bText  = status==='ok'?t('stock.ok'):status==='warn'?t('stock.warn',{n:avail}):status==='no'?t('stock.no'):t('stock.unknown');
+    const planLbl = {day:t('unit.day'),'3':t('unit.3'),'7':t('unit.7')}[plan]||t('unit.day');
     return `
     <article class="pcard${unavail?' unavail':''}" onclick="openDM(${p.id})" tabindex="0" role="button" aria-label="${p.name}">
       <div class="cimg">
         <div class="cimg-icon">${p.icon}</div>
         <div class="cbadge ${bClass}">${bText}</div>
-        ${p.featured?'<div class="tag360">360° หมุนดูได้</div>':''}
+        ${p.featured?`<div class="tag360">${t('tag.360')}</div>`:''}
       </div>
       <div class="cbody">
         <div class="ccat">${CATEGORIES[p.cat]?.name||''}</div>
@@ -1485,14 +1683,14 @@ function renderCatalog(){
           <span class="cattr">${poseLabel}</span>
           ${p.attrs?.material?`<span class="cattr">${p.attrs.material}</span>`:''}
         </div>
-        ${status==='warn'?`<div class="cstock warn">⚠ เหลือ ${avail} ชิ้นสุดท้าย</div>`:''}
-        ${status==='no'?`<div class="cstock no">ถูกจองเต็มช่วงนี้แล้ว</div>`:''}
+        ${status==='warn'?`<div class="cstock warn">${t('stock.lowFoot',{n:avail})}</div>`:''}
+        ${status==='no'?`<div class="cstock no">${t('stock.fullFoot')}</div>`:''}
       </div>
       <div class="cfoot">
-        <div class="cprice">฿${unit.toLocaleString('th-TH')} <span>/${planLbl}</span></div>
+        <div class="cprice">฿${unit.toLocaleString('th-TH')} <span>${plan==='day'?t('unit.perDay'):'/'+planLbl}</span></div>
         ${unavail
-          ?`<button class="ccta-out" onclick="event.stopPropagation();openDM(${p.id})">ดูวันว่าง</button>`
-          :`<button class="ccta" onclick="event.stopPropagation();openCM(${p.id})">สนใจเช่า</button>`}
+          ?`<button class="ccta-out" onclick="event.stopPropagation();openDM(${p.id})">${t('cta.checkDates')}</button>`
+          :`<button class="ccta" onclick="event.stopPropagation();openCM(${p.id})">${t('cta.rent')}</button>`}
       </div>
     </article>`;
   }).join('');
@@ -1508,7 +1706,7 @@ function openDM(id){
 
   const {avail,status} = calcStock(p);
   const bClass={ok:'bok',warn:'bwarn',no:'bno',unknown:''}[status]||'';
-  const bText ={ok:'● ว่าง',warn:`● เหลือ ${avail} ชิ้น`,no:'● ไม่ว่าง',unknown:'●'}[status];
+  const bText ={ok:t('stock.ok'),warn:t('stock.warn',{n:avail}),no:t('stock.no'),unknown:t('stock.unknown')}[status];
 
   document.getElementById('dm-icon').textContent = p.icon;
   document.getElementById('dm-badge').className  = `cbadge ${bClass}`;
@@ -1524,11 +1722,11 @@ function openDM(id){
       <div class="ak">${a.l}</div>
       <div class="av">${p.attrs?.[a.k]||'—'}</div>
     </div>`).join('')
-    + `<div class="ai"><div class="ak">สต็อกคลัง</div><div class="av">${p.totalStock} ชิ้น</div></div>`;
+    + `<div class="ai"><div class="ak">${t('dm.stockTotal')}</div><div class="av">${t('dm.stockUnit',{n:p.totalStock})}</div></div>`;
 
   renderDMPricing(p);
   updDMTotal(p);
-  document.getElementById('dm-maxq').textContent = `สูงสุด ${avail||1} ชิ้น`;
+  document.getElementById('dm-maxq').textContent = t('dm.maxQty',{n:avail||1});
 
   // mini calendar (only when out of stock)
   const calEl = document.getElementById('dm-cal');
@@ -1542,9 +1740,9 @@ function openDM(id){
 
 function renderDMPricing(p){
   const plans=[
-    {k:'day',l:'รายวัน',v:p.priceDay*(S.days||1),s:`฿${p.priceDay}/วัน`},
-    {k:'3',  l:'แพ็ก 3 วัน',v:p.price3,s:'3 วัน'},
-    {k:'7',  l:'แพ็ก 7 วัน',v:p.price7,s:'7 วัน'},
+    {k:'day',l:t('plan.day'),v:p.priceDay*(S.days||1),s:`฿${p.priceDay}${t('unit.perDay')}`},
+    {k:'3',  l:t('plan.3'),v:p.price3,s:t('unit.3')},
+    {k:'7',  l:t('plan.7'),v:p.price7,s:t('unit.7')},
   ];
   document.getElementById('dm-pricing').innerHTML = plans.map(pl=>`
     <div class="pc${S.detailPlan===pl.k?' sel':''}" onclick="selPlan('${pl.k}',${p.id})">
@@ -1563,7 +1761,7 @@ function selPlan(plan,id){
 function updDMTotal(p){
   const r = calcPrice(p, S.detailPlan, S.detailQty);
   document.getElementById('dm-total').textContent = `฿${r.sub.toLocaleString('th-TH')}`;
-  document.getElementById('dm-dep').textContent   = ` + มัดจำ ฿${r.dep.toLocaleString('th-TH')}`;
+  document.getElementById('dm-dep').textContent   = t('dm.deposit',{n:r.dep.toLocaleString('th-TH')});
 }
 
 function chgQty(d){
@@ -1732,8 +1930,8 @@ function updDur(){
   if(s&&e){
     const d=Math.ceil((new Date(e)-new Date(s))/86400000);
     if(d>0){S.startDate=s;S.endDate=e;S.days=d;
-      document.getElementById('dur').textContent=d+' วัน';}
-    else document.getElementById('dur').textContent='⚠ วันที่ไม่ถูกต้อง';
+      document.getElementById('dur').textContent=d+' '+t('bar.days');}
+    else document.getElementById('dur').textContent=t('bar.invalidDate');
   }
 }
 function filterCat(c,btn){
@@ -1741,6 +1939,11 @@ function filterCat(c,btn){
   document.querySelectorAll('.ctab').forEach(b=>b.classList.remove('on'));
   btn.classList.add('on');
   renderCatalog();
+  // These tabs filter the product catalog — if we're on another view
+  // (e.g. Lookbook or Admin), jump to the catalog so the filter is visible immediately.
+  if(!document.getElementById('catalog-view').classList.contains('active')){
+    showView('catalog');
+  }
 }
 function filterPose(p,btn){
   S.pose=p;
@@ -1767,6 +1970,12 @@ function showView(v){
 //  ADMIN PANEL
 // =============================================
 function renderAdminView(){
+  // Footer settings fields
+  const fTh = document.getElementById('f-footer-th');
+  const fEn = document.getElementById('f-footer-en');
+  if(fTh) fTh.value = SETTINGS.footer_th || '';
+  if(fEn) fEn.value = SETTINGS.footer_en || '';
+
   // Stats
   const allBookings = PRODUCTS.flatMap(p=>(p.bookings||[]).map(b=>({...b,product:p})));
   const pending   = allBookings.filter(b=>b.status==='pending').length;
@@ -1870,14 +2079,7 @@ function updateBooking(productId, bookingIndex, newStatus){
   showToast(newStatus==='confirmed' ? '✅ ยืนยันการจองแล้ว' : '❌ ยกเลิกการจองแล้ว');
 }
 
-// Dynamic attributes form
-const ATTR_FIELDS = {
-  male:      [{k:'height',l:'ส่วนสูง (ซม.)',t:'number'},{k:'pose',l:'ท่าทาง',t:'select',o:'ยืนตรง,โพสท่า,นั่ง,ครึ่งตัว'},{k:'material',l:'วัสดุ',t:'select',o:'ไฟเบอร์กลาส,พลาสติก ABS,โลหะ'},{k:'color',l:'สีผิว',t:'text'},{k:'joint',l:'ข้อต่อ',t:'select',o:'ขยับได้,คงที่'}],
-  female:    [{k:'height',l:'ส่วนสูง (ซม.)',t:'number'},{k:'pose',l:'ท่าทาง',t:'select',o:'ยืนตรง,โพสท่า,นั่ง,ครึ่งตัว'},{k:'material',l:'วัสดุ',t:'select',o:'ไฟเบอร์กลาส,พลาสติก ABS,โลหะ'},{k:'color',l:'สีผิว',t:'text'},{k:'joint',l:'ข้อต่อ',t:'select',o:'ขยับได้,คงที่'}],
-  kid:       [{k:'height',l:'ส่วนสูง (ซม.)',t:'number'},{k:'age',l:'ช่วงอายุ',t:'select',o:'1–2,3–4,5–6,7–8,9–10'},{k:'pose',l:'ท่าทาง',t:'select',o:'ยืนตรง,นั่ง,โพสท่า'},{k:'material',l:'วัสดุ',t:'select',o:'ไฟเบอร์กลาส,พลาสติก ABS'}],
-  fabric:    [{k:'height',l:'ส่วนสูง (ซม.)',t:'number'},{k:'size',l:'ไซส์',t:'select',o:'XS,S,M,L,XL,XXL'},{k:'fabric',l:'ประเภทผ้า',t:'text'},{k:'color',l:'สี',t:'text'}],
-  accessory: [{k:'type',l:'ประเภท',t:'select',o:'โชว์สร้อยคอ,โชว์หมวก,โชว์ต่างหู,โชว์แว่น'},{k:'material',l:'วัสดุ',t:'text'},{k:'color',l:'สี',t:'text'},{k:'stand',l:'ขาตั้ง',t:'select',o:'มีขาตั้ง,ไม่มีขาตั้ง'}],
-};
+
 function renderDynAttrs(){
   const cat = document.getElementById('f-cat')?.value||'male';
   const fields = ATTR_FIELDS[cat]||[];
@@ -1923,6 +2125,16 @@ function clearForm(){
     if(el) el.value=id==='f-stock'?'1':'';
   });
   renderDynAttrs();
+}
+
+function saveFooterSettings(){
+  const th = document.getElementById('f-footer-th').value.trim();
+  const en = document.getElementById('f-footer-en').value.trim();
+  SETTINGS.footer_th = th || '© Na Rak — สงวนลิขสิทธิ์';
+  SETTINGS.footer_en = en || '© Na Rak — All rights reserved';
+  saveSettings();
+  renderFooter();
+  showToast('✅ บันทึก Footer เรียบร้อย');
 }
 
 // =============================================
@@ -2014,12 +2226,12 @@ function renderLookbook(){
 
   // Tags filter
   const cats = [
-    {k:'all',l:'ทั้งหมด'},
-    {k:'tips',l:'💡 เคล็ดลับ'},
-    {k:'lookbook',l:'✨ Lookbook'},
-    {k:'promo',l:'🎁 โปรโมชัน'},
-    {k:'news',l:'📢 ข่าวสาร'},
-    {k:'howto',l:'📚 How-to'},
+    {k:'all',l:t('lb.tag.all')},
+    {k:'tips',l:t('lb.tag.tips')},
+    {k:'lookbook',l:t('lb.tag.lookbook')},
+    {k:'promo',l:t('lb.tag.promo')},
+    {k:'news',l:t('lb.tag.news')},
+    {k:'howto',l:t('lb.tag.howto')},
   ];
   document.getElementById('lb-tags').innerHTML = cats.map(c=>
     `<button class="lb-tag${lbFilterCat===c.k?' on':''}" onclick="filterLb('${c.k}',this)">${c.l}</button>`
@@ -2040,7 +2252,7 @@ function renderFeed(){
   );
 
   if(!posts.length){
-    feed.innerHTML=`<div class="empty-state" style="grid-column:1/-1"><div class="ei">📝</div><h3>ยังไม่มีบทความ</h3><p>เพิ่มบทความแรกจากหน้า Admin ได้เลยครับ</p></div>`;
+    feed.innerHTML=`<div class="empty-state" style="grid-column:1/-1"><div class="ei">📝</div><h3>${t('lb.empty.title')}</h3><p>${t('lb.empty.desc')}</p></div>`;
     return;
   }
 
@@ -2278,10 +2490,51 @@ function deletePost(id){
 // =============================================
 //  ADMIN AUTH
 // =============================================
-const ADMIN_PW = 'admin1234'; // TODO: replace with real auth in production
+// SECURITY NOTE: This is a CLIENT-SIDE prototype lock — anyone who views the
+// page source can still bypass it (e.g. by running `isAdminLoggedIn = true`
+// in the browser console). It is fine for this Mock-Data prototype, but
+// before going live, ALL admin actions (booking confirm/cancel, product
+// edit, footer settings, lookbook posts) must be re-protected at the
+// database layer with Supabase Auth + Row Level Security — see
+// PROJECT_MEMORY.md "Next Tasks #8". The password hash below only keeps the
+// raw password out of plain view in the HTML source.
+//
+// HOW TO CHANGE THE ADMIN PASSWORD:
+//   1. Open the browser console (F12) on ANY page (this site or
+//      https://emn178.github.io/online-tools/sha256.html) and run:
+//        crypto.subtle.digest('SHA-256', new TextEncoder().encode('yourNewPassword'))
+//          .then(b=>console.log(Array.from(new Uint8Array(b))
+//          .map(x=>x.toString(16).padStart(2,'0')).join('')))
+//   2. Copy the resulting 64-character hex string.
+//   3. Replace the value of ADMIN_PW_HASH below with that string.
+//   Default password is "admin1234" — CHANGE THIS before deploying.
+const ADMIN_PW_HASH = 'ac9689e2272427085e35b9d3e3e8bed88cb3434828b43b86fc0596cad4c6e270'; // sha256("admin1234")
+
+// Lockout settings (slows down brute-force guessing in the browser)
+const MAX_ATTEMPTS = 5;
+const LOCKOUT_MS   = 60 * 1000; // 1 minute
+
+// Auto-logout settings (protects shared/forgotten-open devices)
+const SESSION_TIMEOUT_MS = 20 * 60 * 1000; // 20 minutes of inactivity
+let lastActivityAt = Date.now();
+let sessionCheckTimer = null;
+
 let isAdminLoggedIn = false;
 let brandClickCount = 0;
 let brandClickTimer = null;
+
+async function sha256Hex(str){
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+function getFailState(){
+  try{ return JSON.parse(sessionStorage.getItem('admin_fail')) || {count:0, until:0}; }
+  catch(e){ return {count:0, until:0}; }
+}
+function setFailState(state){
+  try{ sessionStorage.setItem('admin_fail', JSON.stringify(state)); }catch(e){}
+}
 
 // Secret access: click brand logo 5 times fast
 document.querySelector('.brand').addEventListener('click', function(){
@@ -2311,10 +2564,28 @@ function closeLogin(){
   document.getElementById('login-modal').classList.remove('open');
 }
 
-function doLogin(){
+async function doLogin(){
+  const errEl = document.getElementById('login-err');
+  const fail = getFailState();
+
+  // Locked out?
+  if(fail.until && Date.now() < fail.until){
+    const secs = Math.ceil((fail.until - Date.now())/1000);
+    errEl.textContent = (currentLang==='en'
+      ? `Too many attempts. Try again in ${secs}s.`
+      : `พยายามเข้าสู่ระบบบ่อยเกินไป กรุณารอ ${secs} วินาที`);
+    errEl.style.display='block';
+    return;
+  }
+
   const pw = document.getElementById('login-pw').value;
-  if(pw === ADMIN_PW){
+  const hash = await sha256Hex(pw);
+
+  if(hash === ADMIN_PW_HASH){
+    setFailState({count:0, until:0});
     isAdminLoggedIn = true;
+    lastActivityAt = Date.now();
+    startSessionWatch();
     closeLogin();
     document.getElementById('admin-bar').classList.add('show');
     showView('admin');
@@ -2322,14 +2593,37 @@ function doLogin(){
     // Add bottom padding so content not hidden by admin bar
     document.body.style.paddingBottom = '52px';
   } else {
-    document.getElementById('login-err').style.display='block';
+    const count = (fail.count||0) + 1;
+    if(count >= MAX_ATTEMPTS){
+      setFailState({count:0, until:Date.now()+LOCKOUT_MS});
+      errEl.textContent = t('login.err');
+    } else {
+      setFailState({count, until:0});
+      errEl.textContent = t('login.err');
+    }
+    errEl.style.display='block';
     document.getElementById('login-pw').value='';
     document.getElementById('login-pw').focus();
   }
 }
 
+// Auto-logout after inactivity while in Admin
+function startSessionWatch(){
+  ['click','keydown','mousemove','touchstart'].forEach(ev=>
+    document.addEventListener(ev, ()=>{ lastActivityAt = Date.now(); })
+  );
+  if(sessionCheckTimer) clearInterval(sessionCheckTimer);
+  sessionCheckTimer = setInterval(()=>{
+    if(isAdminLoggedIn && Date.now() - lastActivityAt > SESSION_TIMEOUT_MS){
+      adminLogout();
+      showToast(currentLang==='en' ? '⏱ Session expired — logged out' : '⏱ หมดเวลาใช้งาน ออกจากระบบแล้ว');
+    }
+  }, 15000);
+}
+
 function adminLogout(){
   isAdminLoggedIn = false;
+  if(sessionCheckTimer){ clearInterval(sessionCheckTimer); sessionCheckTimer=null; }
   document.getElementById('admin-bar').classList.remove('show');
   document.body.style.paddingBottom = '0';
   showView('catalog');
@@ -2353,28 +2647,34 @@ showView = function(v){
   <div id="login-box">
     <div class="login-icon">🔐</div>
     <div class="login-title">Admin Login</div>
-    <div class="login-sub">กรอกรหัสผ่านเพื่อเข้าสู่ระบบหลังบ้าน</div>
+    <div class="login-sub" data-i18n="login.sub">กรอกรหัสผ่านเพื่อเข้าสู่ระบบหลังบ้าน</div>
     <input type="password" id="login-pw" class="login-inp"
       placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
-    <div class="login-err" id="login-err">รหัสผ่านไม่ถูกต้อง</div>
-    <button class="login-btn" onclick="doLogin()">เข้าสู่ระบบ</button>
-    <button class="login-hint" style="background:none;border:none;cursor:pointer;color:var(--text3);font-family:var(--fu);font-size:11px" onclick="closeLogin()">ยกเลิก</button>
-    <div class="login-hint" style="margin-top:12px">Demo: รหัสผ่าน <strong>admin1234</strong></div>
+    <div class="login-err" id="login-err" data-i18n="login.err">รหัสผ่านไม่ถูกต้อง</div>
+    <button class="login-btn" onclick="doLogin()" data-i18n="login.submit">เข้าสู่ระบบ</button>
+    <button class="login-hint" style="background:none;border:none;cursor:pointer;color:var(--text3);font-family:var(--fu);font-size:11px" onclick="closeLogin()" data-i18n="login.cancel">ยกเลิก</button>
+    <!-- Demo password hint removed for security. See ADMIN_PW_HASH comment near "ADMIN AUTH" in the JS to change/reset the password. -->
   </div>
 </div>
 
 <!-- ADMIN BAR (shown only when logged in) -->
 <div id="admin-bar">
-  <span>⚙ Admin Mode — กำลังแก้ไขเว็บ</span>
+  <span data-i18n="adminbar.mode">⚙ Admin Mode — กำลังแก้ไขเว็บ</span>
   <div>
-    <button class="admin-bar-btn" onclick="showView('catalog')">🛍 หน้าร้าน</button>
-    <button class="admin-bar-btn" onclick="showView('lookbook')">📖 Lookbook</button>
-    <button class="admin-bar-btn" onclick="showView('admin')">📊 Dashboard</button>
-    <button class="admin-bar-btn danger" onclick="adminLogout()">ออกจากระบบ</button>
+    <button class="admin-bar-btn" onclick="showView('catalog')" data-i18n="adminbar.shop">🛍 หน้าร้าน</button>
+    <button class="admin-bar-btn" onclick="showView('lookbook')" data-i18n="nav.lookbook">📖 Lookbook</button>
+    <button class="admin-bar-btn" onclick="showView('admin')" data-i18n="adminbar.dashboard">📊 Dashboard</button>
+    <button class="admin-bar-btn danger" onclick="adminLogout()" data-i18n="adminbar.logout">ออกจากระบบ</button>
   </div>
 </div>
 
+<!-- SITE FOOTER -->
+<footer id="site-footer">
+  <div id="footer-text"></div>
+</footer>
+
+<script>applyLang();</script>
+
 </body>
-</html>
 </html>
 
