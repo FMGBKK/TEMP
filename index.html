@@ -10,7 +10,7 @@
   <!-- 2. แล้วค่อยใส่ block นี้ต่อท้าย -->
   <script>
     const SUPABASE_URL = 'https://xdmbgaagovdymqjpehpz.supabase.co';
-    const SUPABASE_KEY = 'eyJ....';  // ← ใส่ anon key จริงของคุณ
+    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhkbWJnYWFnb3ZkeW1xanBlaHB6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyNzEyODgsImV4cCI6MjA5Njg0NzI4OH0.7dkiJurO8HoF08220AQOAwQTID1OMlmmWXXuGnyd_FE';  // ← ใส่ anon key จริงของคุณ
     const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   </script>
   
@@ -2675,6 +2675,14 @@ showView = function(v){
 
 <script>applyLang();</script>
 
+
+  <script>
+  db.from('categories').select('*').then(({ data, error }) => {
+    if (error) console.error('❌ Supabase error:', error.message);
+    else console.log('✅ Connected! Categories:', data);
+  });
+</script>
+  
 </body>
 </html>
 
